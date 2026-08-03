@@ -1,5 +1,86 @@
 @import "tailwindcss";
 
-@theme{
+/* ============================================================
+   DESIGN TOKEN
+   ============================================================ */
+@theme {
+  --color-brand-50:  #effaff;
+  --color-brand-100: #def4ff;
+  --color-brand-500: #00aee6;
   --color-brand-600: #00aee6;
+  --color-brand-700: #007aab;
+  --color-brand-900: #065374;
+
+  --color-accent-300: #fcd34d;
+  --color-accent-400: #fbbf24;
+  --color-accent-500: #f59e0b;
+
+  --color-ink:     #0f172a;
+  --color-muted:   #475569;
+  --color-line:    #e2e8f0;
+  --color-surface: #f8fafc;
+
+  --font-display: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+} /* <-- Đã thêm dấu đóng ngoặc quan trọng ở đây */
+
+
+/* ============================================================
+   LỚP NỀN
+   ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-surface text-ink font-body antialiased;
+  }
+
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+
+/* ============================================================
+   COMPONENT
+   ============================================================ */
+@layer components {
+
+  /* Container chuẩn của mọi section (Padding dọc: 80px/96px -> py-20 lg:py-24) */
+  .section {
+    @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-24;
+  }
+
+  /* Dòng chữ nhỏ in hoa nằm trên mỗi tiêu đề section */
+  .eyebrow {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5
+           text-sm font-semibold transition-colors duration-150
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-brand-600 text-white hover:opacity-90; }
+  .btn-ghost   { @apply border border-line text-ink hover:bg-white; }
+  .btn-lg      { @apply px-7 py-3.5 text-base; }
+
+  /* Thẻ dùng chung */
+  .card {
+    @apply rounded-card border border-line bg-white p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-xs font-semibold;
+  }
 }
