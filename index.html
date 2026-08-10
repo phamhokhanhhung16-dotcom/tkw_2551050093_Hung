@@ -12,6 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="./dist/output.css" />
+
+  <!-- Script kiểm tra Dark Mode sớm để tránh bị giật giao diện (FOUC) -->
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
 </head>
 
 <body>
@@ -24,8 +33,8 @@
 
 
   <!-- ============================================================
-       NAVBAR
-       ============================================================ -->
+        NAVBAR
+        ============================================================ -->
   <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
     <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
          aria-label="Điều hướng chính">
@@ -33,7 +42,7 @@
       <!-- Logo -->
       <a href="./index.html" class="flex items-center gap-2.5">
         <span class="grid h-9 w-9 place-items-center rounded-lg bg-brand-600
-                     font-display text-lg font-extrabold text-white">M</span>
+                    font-display text-lg font-extrabold text-white">M</span>
         <span class="font-display text-xl font-extrabold">MindFlow</span>
       </a>
 
@@ -46,10 +55,25 @@
       </ul>
 
       <div class="flex items-center gap-2">
+        <!-- Nút chuyển đổi Dark Mode (Desktop) -->
+        <button id="theme-toggle" type="button"
+                class="grid h-10 w-10 place-items-center rounded-pill border border-line hover:bg-card-bg transition-colors"
+                aria-label="Chuyển đổi giao diện sáng/tối">
+          <!-- Biểu tượng Mặt Trăng (Hiện khi ở Light Mode) -->
+          <svg id="theme-toggle-dark-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <!-- Biểu tượng Mặt Trời (Hiện khi ở Dark Mode) -->
+          <svg id="theme-toggle-light-icon" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+        </button>
+
         <a href="#cta" class="btn btn-primary hidden lg:inline-flex">Dùng thử miễn phí</a>
 
-        <button type="button"
-                class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden"
+        <!-- Nút Toggle Menu Mobile -->
+        <button type="button" id="menu-toggle"
+                class="grid h-10 w-10 place-items-center rounded-pill border border-line lg:hidden hover:bg-card-bg transition-colors"
                 aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -75,8 +99,8 @@
   <main id="main">
 
     <!-- ============================================================
-         HERO SECTION
-         ============================================================ -->
+          HERO SECTION
+          ============================================================ -->
     <section class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
              aria-labelledby="hero-title">
 
@@ -140,8 +164,8 @@
 
 
     <!-- ============================================================
-         KHÁCH HÀNG / ĐỐI TÁC
-         ============================================================ -->
+          KHÁCH HÀNG / ĐỐI TÁC
+          ============================================================ -->
     <section aria-labelledby="doitac-title" class="border-y border-line bg-surface py-10">
       <div class="mx-auto max-w-6xl px-5 text-center">
         <h2 id="doitac-title" class="text-sm font-semibold text-muted">Được tin dùng bởi hơn 10.000 cá nhân và đội ngũ sáng tạo</h2>
@@ -157,8 +181,8 @@
 
 
     <!-- ============================================================
-         TÍNH NĂNG CHÍNH
-         ============================================================ -->
+          TÍNH NĂNG CHÍNH
+          ============================================================ -->
     <section id="tinh-nang" class="section" aria-labelledby="tinh-nang-title">
       <div class="text-center">
         <p class="eyebrow">Tính năng cốt lõi</p>
@@ -204,7 +228,7 @@
         </li>
         <li class="card">
           <span class="mb-4 grid h-11 w-11 place-items-center rounded-lg bg-brand-50 text-brand-600">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 433v-1m0 16v-1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" /></svg>
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" /></svg>
           </span>
           <h3 class="text-lg font-bold">Cộng tác theo thời gian thực</h3>
           <p class="mt-2 text-sm text-muted">Dễ dàng chia sẻ không gian làm việc cho nhóm, phân quyền chỉnh sửa và thảo luận ngay trên thẻ ghi chú.</p>
@@ -214,8 +238,8 @@
 
 
     <!-- ============================================================
-         CÁCH HOẠT ĐỘNG
-         ============================================================ -->
+          CÁCH HOẠT ĐỘNG
+          ============================================================ -->
     <section id="cach-hoat-dong" class="section" aria-labelledby="cach-title">
       <div>
         <p class="eyebrow">Cách hoạt động</p>
@@ -243,8 +267,8 @@
 
 
     <!-- ============================================================
-         SỐ LIỆU THỐNG KÊ
-         ============================================================ -->
+          SỐ LIỆU THỐNG KÊ
+          ============================================================ -->
     <section class="section border-y border-line" aria-labelledby="solieu-title">
       <h2 id="solieu-title" class="sr-only">Số liệu nổi bật</h2>
       <dl class="grid gap-8 sm:grid-cols-3 sm:divide-x sm:divide-line text-center">
@@ -265,8 +289,8 @@
 
 
     <!-- ============================================================
-         CẢM NHẬN NGUỜI DÙNG
-         ============================================================ -->
+          CẢM NHẬN NGUỜI DÙNG
+          ============================================================ -->
     <section class="section" aria-labelledby="camnhan-title">
       <div class="text-center">
         <p class="eyebrow">Đánh giá</p>
@@ -312,64 +336,77 @@
 
 
     <!-- ============================================================
-         BẢNG GIÁ
-         ============================================================ -->
-    <section id="bang-gia" class="section" aria-labelledby="gia-title">
-      <div class="text-center">
+          BẢNG GIÁ (Cấu trúc & Class tối ưu)
+          ============================================================ -->
+    <section class="section" id="bang-gia" aria-labelledby="gia-title">
+      <div class="text-center max-w-2xl mx-auto">
         <p class="eyebrow">Bảng giá</p>
-        <h2 id="gia-title" class="mt-2 text-3xl font-bold sm:text-4xl">Lựa chọn gói phù hợp với bạn</h2>
-        <p class="mt-3 text-muted">Nâng cấp hoặc hủy gói bất cứ lúc nào bạn muốn.</p>
+        <h2 id="gia-title" class="mt-2 text-3xl font-extrabold sm:text-4xl">
+          Trả theo quy mô của bạn
+        </h2>
+        <p class="mt-3 text-base text-muted">
+          Đổi gói bất cứ lúc nào. Mùa vắng hạ gói, mùa rộ nâng gói.
+        </p>
       </div>
 
-      <ul class="mt-12 grid gap-6 items-stretch lg:grid-cols-3">
-        <!-- Gói Cá Nhân -->
-        <li class="card flex h-full flex-col">
-          <h3 class="text-xl font-bold">Cá nhân</h3>
-          <p class="mt-1 text-xs text-muted">Dành cho học sinh, sinh viên và cá nhân ghi chép cơ bản.</p>
-          <p class="mt-4 font-display text-3xl font-extrabold text-ink">Miễn phí</p>
-          <ul class="mt-6 space-y-3 text-sm text-muted">
-            <li>✓ Không giới hạn ghi chú</li>
-            <li>✓ Tìm kiếm siêu tốc</li>
-            <li>✓ Đồng bộ 2 thiết bị</li>
-          </ul>
-          <a href="#cta" class="btn btn-ghost mt-auto pt-3 w-full">Bắt đầu ngay</a>
+      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+        <!-- Gói Cá nhân -->
+        <li class="card flex h-full flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-ink">Cá nhân</h3>
+            <p class="mt-2 text-sm text-muted">Một tài khoản, dưới 30 ghi chú mỗi ngày.</p>
+            <p class="mt-6 font-display text-4xl font-extrabold text-ink">
+              0 ₫<span class="text-sm font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-muted">
+              <li class="flex items-center gap-2">✓ Ghi chú cơ bản</li>
+              <li class="flex items-center gap-2">✓ Đồng bộ 1 thiết bị</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn btn-ghost mt-8 w-full text-center">Dùng thử ngay</a>
         </li>
 
-        <!-- Gói Chuyên Nghiệp (Nổi bật) -->
-        <li class="card relative flex h-full flex-col border-2 border-brand-600 shadow-lg">
-          <span class="badge absolute -top-3 left-6 bg-brand-600 text-white">Được chọn nhiều nhất</span>
-          <h3 class="text-xl font-bold">Chuyên nghiệp</h3>
-          <p class="mt-1 text-xs text-muted">Dành cho chuyên gia cần quản lý tri thức chuyên sâu.</p>
-          <p class="mt-4 font-display text-3xl font-extrabold text-brand-600">99.000 ₫<span class="text-sm font-normal text-muted">/tháng</span></p>
-          <ul class="mt-6 space-y-3 text-sm text-muted">
-            <li>✓ Mọi tính năng gói Cá nhân</li>
-            <li>✓ Sơ đồ liên kết tri thức (Graph View)</li>
-            <li>✓ Đồng bộ không giới hạn thiết bị</li>
-            <li>✓ Lịch sử phiên bản ghi chú</li>
-          </ul>
-          <a href="#cta" class="btn btn-primary mt-auto pt-3 w-full">Dùng thử 14 ngày</a>
+        <!-- Gói Chuyên nghiệp (Nổi bật) -->
+        <li class="card flex h-full flex-col justify-between border-2 border-brand-600 shadow-lg relative">
+          <span class="absolute -top-3 right-6 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">Phổ biến</span>
+          <div>
+            <h3 class="text-xl font-bold text-ink">Chuyên nghiệp</h3>
+            <p class="mt-2 text-sm text-muted">Không giới hạn ghi chú, liên kết tri thức nâng cao.</p>
+            <p class="mt-6 font-display text-4xl font-extrabold text-brand-600">
+              99.000 ₫<span class="text-sm font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-muted">
+              <li class="flex items-center gap-2">✓ Không giới hạn ghi chú</li>
+              <li class="flex items-center gap-2">✓ Đồng bộ đa thiết bị</li>
+              <li class="flex items-center gap-2">✓ Graph View kết nối tri thức</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn btn-primary mt-8 w-full text-center">Bắt đầu ngay</a>
         </li>
 
-        <!-- Gói Đội Nhóm -->
-        <li class="card flex h-full flex-col">
-          <h3 class="text-xl font-bold">Đội nhóm</h3>
-          <p class="mt-1 text-xs text-muted">Dành cho doanh nghiệp và nhóm làm việc chung.</p>
-          <p class="mt-4 font-display text-3xl font-extrabold text-ink">249.000 ₫<span class="text-sm font-normal text-muted">/tháng</span></p>
-          <ul class="mt-6 space-y-3 text-sm text-muted">
-            <li>✓ Mọi tính năng gói Chuyên nghiệp</li>
-            <li>✓ Không gian làm việc nhóm chung</li>
-            <li>✓ Phân quyền quản trị chi tiết</li>
-            <li>✓ Hỗ trợ ưu tiên 24/7</li>
-          </ul>
-          <a href="#cta" class="btn btn-ghost mt-auto pt-3 w-full">Liên hệ tư vấn</a>
+        <!-- Gói Đội nhóm -->
+        <li class="card flex h-full flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-ink">Đội nhóm</h3>
+            <p class="mt-2 text-sm text-muted">Dành cho nhóm làm việc, quản lý chung dự án.</p>
+            <p class="mt-6 font-display text-4xl font-extrabold text-ink">
+              249.000 ₫<span class="text-sm font-normal text-muted">/tháng</span>
+            </p>
+            <ul class="mt-6 space-y-3 text-sm text-muted">
+              <li class="flex items-center gap-2">✓ Mọi tính năng gói Chuyên nghiệp</li>
+              <li class="flex items-center gap-2">✓ Quản lý thành viên</li>
+              <li class="flex items-center gap-2">✓ Hỗ trợ 24/7</li>
+            </ul>
+          </div>
+          <a href="#cta" class="btn btn-ghost mt-8 w-full text-center">Liên hệ</a>
         </li>
       </ul>
     </section>
 
 
     <!-- ============================================================
-         CÂU HỎI THƯỜNG GẶP
-         ============================================================ -->
+          CÂU HỎI THƯỜNG GẶP
+          ============================================================ -->
     <section id="cau-hoi" class="section grid gap-10 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="faq-title">
       <div>
         <p class="eyebrow">FAQ</p>
@@ -399,8 +436,8 @@
 
 
     <!-- ============================================================
-         CTA CALL TO ACTION
-         ============================================================ -->
+          CTA CALL TO ACTION
+          ============================================================ -->
     <section id="cta" class="section" aria-labelledby="cta-title">
       <div class="rounded-card bg-brand-600 px-6 py-12 text-center text-white lg:py-16">
         <h2 id="cta-title" class="text-3xl font-extrabold sm:text-4xl">Sẵn sàng nâng tầm tri thức của bạn?</h2>
@@ -416,8 +453,8 @@
 
 
   <!-- ============================================================
-       FOOTER
-       ============================================================ -->
+        FOOTER
+        ============================================================ -->
   <footer class="border-t border-line bg-surface py-12">
     <div class="mx-auto max-w-6xl px-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
       <div>
@@ -460,5 +497,52 @@
     </div>
   </footer>
 
+  <!-- ============================================================
+        JAVASCRIPT XỬ LÝ DARK MODE VÀ MENU MOBILE
+        ============================================================ -->
+  <script>
+    // 1. Xử lý Toggle Menu Mobile
+    const menuToggleBtn = document.getElementById('menu-toggle');
+    const navMobile = document.getElementById('nav-mobile');
+
+    if (menuToggleBtn && navMobile) {
+      menuToggleBtn.addEventListener('click', () => {
+        const isExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
+        menuToggleBtn.setAttribute('aria-expanded', !isExpanded);
+        navMobile.classList.toggle('hidden');
+      });
+    }
+
+    // 2. Xử lý Chuyển đổi Dark Mode
+    const darkIcon = document.getElementById('theme-toggle-dark-icon');
+    const lightIcon = document.getElementById('theme-toggle-light-icon');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    function updateIcons() {
+      if (document.documentElement.classList.contains('dark')) {
+        lightIcon?.classList.remove('hidden');
+        darkIcon?.classList.add('hidden');
+      } else {
+        darkIcon?.classList.remove('hidden');
+        lightIcon?.classList.add('hidden');
+      }
+    }
+
+    // Cập nhật icon khi vừa load trang
+    updateIcons();
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        if (document.documentElement.classList.contains('dark')) {
+          document.documentElement.classList.remove('dark');
+          localStorage.theme = 'light';
+        } else {
+          document.documentElement.classList.add('dark');
+          localStorage.theme = 'dark';
+        }
+        updateIcons();
+      });
+    }
+  </script>
 </body>
 </html>
