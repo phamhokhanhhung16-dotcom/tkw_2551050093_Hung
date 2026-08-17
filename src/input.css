@@ -25,7 +25,6 @@
 
   --radius-card: 1rem;
   --radius-pill: 999px;
-} /* <-- Đã thêm dấu đóng ngoặc quan trọng ở đây */
 
 
 /* ============================================================
@@ -56,12 +55,10 @@
    ============================================================ */
 @layer components {
 
-  /* Container chuẩn của mọi section (Padding dọc: 80px/96px -> py-20 lg:py-24) */
   .section {
     @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-24;
   }
 
-  /* Dòng chữ nhỏ in hoa nằm trên mỗi tiêu đề section */
   .eyebrow {
     @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
   }
@@ -75,7 +72,6 @@
   .btn-ghost   { @apply border border-line text-ink hover:bg-white; }
   .btn-lg      { @apply px-7 py-3.5 text-base; }
 
-  /* Thẻ dùng chung */
   .card {
     @apply rounded-card border border-line bg-white p-6;
   }
