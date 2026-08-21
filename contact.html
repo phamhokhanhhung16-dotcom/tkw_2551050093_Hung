@@ -66,32 +66,32 @@
       <!-- Menu Desktop -->
       <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
         <li>
-          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Tính năng
           </a>
         </li>
 
         <li>
-          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Cách hoạt động
           </a>
         </li>
 
         <li>
-          <a href="./pricing.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="./pricing.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Câu hỏi
           </a>
         </li>
 
         <li>
           <a href="./contact.html" class="font-bold text-brand-600 dark:text-brand-400" aria-current="page">
             Liên hệ
-          </a>
-        </li>
-
-        <li>
-          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
-            Câu hỏi
           </a>
         </li>
       </ul>
@@ -104,7 +104,7 @@
         <button
           id="theme-toggle"
           type="button"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           aria-label="Chuyển đổi giao diện sáng/tối"
         >
           <svg
@@ -151,7 +151,7 @@
         <button
           type="button"
           id="menu-toggle"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="nav-mobile"
           aria-label="Mở menu"
@@ -209,19 +209,19 @@
 
         <li>
           <a
-            href="./contact.html"
-            class="block rounded-lg px-3 py-2.5 font-bold text-brand-600 bg-brand-50 dark:bg-brand-950/60 dark:text-brand-400 transition-colors"
+            href="./index.html#cau-hoi"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
-            Liên hệ
+            Câu hỏi thường gặp
           </a>
         </li>
 
         <li>
           <a
-            href="./index.html#cau-hoi"
-            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+            href="./contact.html"
+            class="block rounded-lg px-3 py-2.5 font-bold text-brand-600 bg-brand-50 dark:bg-brand-950/60 dark:text-brand-400 transition-colors"
           >
-            Câu hỏi thường gặp
+            Liên hệ
           </a>
         </li>
       </ul>
@@ -244,9 +244,8 @@
 
     <!-- ============================================================
          CONTACT HERO & FORM SECTION
-         - Responsive: 1 cột trên mobile, 2 cột trên lg (lg:grid-cols-[1fr_1.3fr])
          ============================================================ -->
-    <section class="section pt-16 pb-16" aria-labelledby="contact-title">
+    <section class="section pt-16 pb-16" aria-labelledby="contact-title" data-reveal>
 
       <div class="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16 items-start">
 
@@ -285,7 +284,7 @@
                 <h3 class="font-bold text-sm text-ink dark:text-white">
                   Địa chỉ văn phòng
                 </h3>
-                <address class="mt-1 text-sm text-muted dark:text-slate-400 not-italic">
+                <address class="mt-1 text-sm text-muted dark:text-slate-400 not-italic leading-relaxed">
                   Khu Công nghệ cao, P. Tân Phú, TP. Thủ Đức, TP. Hồ Chí Minh
                 </address>
               </div>
@@ -334,7 +333,7 @@
           </div>
 
 
-          <!-- KHỐI "SAU KHI GỬI THÌ SAO" (Yêu cầu bài thực hành) -->
+          <!-- KHỐI "SAU KHI GỬI THÌ SAO" -->
           <div class="mt-12 rounded-card border border-line bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 shadow-sm">
 
             <h2 class="font-bold text-base text-ink dark:text-white flex items-center gap-2">
@@ -404,7 +403,7 @@
           </div>
 
 
-          <!-- Form liên hệ với 6 trường thuộc 5 kiểu khác nhau, tuân thủ 7 tiêu chuẩn a11y -->
+          <!-- Form liên hệ với 6 trường thuộc 5 kiểu khác nhau, tuân thủ tiêu chuẩn a11y -->
           <form id="contact-form" class="mt-6 space-y-5" novalidate>
 
             <!-- TRƯỜNG 1: HỌ VÀ TÊN (Kiểu text) -->
@@ -425,7 +424,7 @@
               />
 
               <p class="field-hint" id="ho-ten-hint">
-                Vui lòng nhập đầy đủ họ và tên của bạn.
+                Vui lòng nhập đầy đủ họ và tên của bạn (tối thiểu 2 ký tự).
               </p>
 
               <p class="field-error" id="ho-ten-error" role="alert"></p>
@@ -469,10 +468,9 @@
                 name="dienThoai"
                 type="tel"
                 required
-                pattern="0[0-9]{9}"
                 autocomplete="tel"
                 inputmode="numeric"
-                placeholder="Ví dụ: 0912345678"
+                placeholder="Ví dụ: 0912 345 678"
                 aria-describedby="dien-thoai-hint dien-thoai-error"
               />
 
@@ -515,9 +513,12 @@
 
             <!-- TRƯỜNG 5: NỘI DUNG TIN NHẮN (Kiểu textarea) -->
             <div>
-              <label class="field-label" for="noi-dung">
-                Nội dung tin nhắn <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
-              </label>
+              <div class="flex items-center justify-between">
+                <label class="field-label" for="noi-dung">
+                  Nội dung tin nhắn <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+                </label>
+                <span id="noi-dung-count" class="text-xs text-muted dark:text-slate-400">0 ký tự</span>
+              </div>
 
               <textarea
                 class="field-input"
@@ -530,7 +531,7 @@
               ></textarea>
 
               <p class="field-hint" id="noi-dung-hint">
-                Nêu rõ nhu cầu cụ thể để chuyên viên có thể chuẩn bị câu trả lời tốt nhất.
+                Nêu rõ nhu cầu cụ thể để chuyên viên có thể chuẩn bị câu trả lời tốt nhất (tối thiểu 10 ký tự).
               </p>
 
               <p class="field-error" id="noi-dung-error" role="alert"></p>
@@ -549,7 +550,7 @@
                   aria-describedby="dong-y-hint dong-y-error"
                 />
 
-                <label for="dong-y" class="text-sm text-muted dark:text-slate-300 cursor-pointer">
+                <label for="dong-y" class="text-sm text-muted dark:text-slate-300 cursor-pointer leading-relaxed">
                   Tôi đồng ý với <a href="#" class="font-semibold text-brand-600 dark:text-brand-400 underline">Chính sách bảo mật</a> và cho phép MindFlow liên hệ xử lý yêu cầu này.
                 </label>
               </div>
@@ -566,7 +567,7 @@
             <div class="pt-4">
               <button
                 type="submit"
-                class="btn btn-primary btn-lg w-full text-base font-bold shadow-md"
+                class="btn btn-primary btn-lg w-full text-base font-bold shadow-md cursor-pointer"
               >
                 Gửi tin nhắn liên hệ
               </button>
@@ -691,7 +692,7 @@
   <button
     id="to-top"
     type="button"
-    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600"
+    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
     aria-label="Lên đầu trang"
   >
     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -700,7 +701,8 @@
   </button>
 
 
-  <!-- Module JS -->
+  <!-- Module JS & Standalone Bundle -->
+  <script src="./dist/app.js" defer></script>
   <script type="module" src="./src/js/main.js"></script>
 
 </body>

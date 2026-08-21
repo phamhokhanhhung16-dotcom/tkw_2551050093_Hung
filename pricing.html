@@ -66,13 +66,13 @@
       <!-- Menu Desktop -->
       <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
         <li>
-          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Tính năng
           </a>
         </li>
 
         <li>
-          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Cách hoạt động
           </a>
         </li>
@@ -84,14 +84,14 @@
         </li>
 
         <li>
-          <a href="./contact.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
-            Liên hệ
+          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Câu hỏi
           </a>
         </li>
 
         <li>
-          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
-            Câu hỏi
+          <a href="./contact.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Liên hệ
           </a>
         </li>
       </ul>
@@ -104,7 +104,7 @@
         <button
           id="theme-toggle"
           type="button"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           aria-label="Chuyển đổi giao diện sáng/tối"
         >
           <svg
@@ -151,7 +151,7 @@
         <button
           type="button"
           id="menu-toggle"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="nav-mobile"
           aria-label="Mở menu"
@@ -209,19 +209,19 @@
 
         <li>
           <a
-            href="./contact.html"
+            href="./index.html#cau-hoi"
             class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
-            Liên hệ
+            Câu hỏi thường gặp
           </a>
         </li>
 
         <li>
           <a
-            href="./index.html#cau-hoi"
+            href="./contact.html"
             class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
-            Câu hỏi thường gặp
+            Liên hệ
           </a>
         </li>
       </ul>
@@ -245,7 +245,7 @@
     <!-- ============================================================
          PRICING HERO
          ============================================================ -->
-    <section class="section text-center pt-16 pb-10" aria-labelledby="pricing-hero-title">
+    <section class="section text-center pt-16 pb-10" aria-labelledby="pricing-hero-title" data-reveal>
 
       <p class="eyebrow">
         Bảng giá minh bạch & linh hoạt
@@ -297,7 +297,7 @@
     <!-- ============================================================
          3 GÓI BẢNG GIÁ CHI TIẾT
          ============================================================ -->
-    <section id="bang-gia-chi-tiet" class="section pt-0 pb-16" aria-label="Danh sách các gói giá">
+    <section id="bang-gia-chi-tiet" class="section pt-0 pb-16" aria-label="Danh sách các gói giá" data-reveal>
 
       <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
 
@@ -359,7 +359,7 @@
           </div>
 
           <a
-            href="./contact.html"
+            href="./contact.html?plan=personal"
             class="btn btn-ghost mt-8 w-full text-center"
           >
             Đăng ký miễn phí
@@ -372,7 +372,7 @@
           class="card flex h-full flex-col justify-between border-2 border-brand-600 dark:border-brand-500 shadow-xl relative"
           data-pricing-card
           data-monthly="99000"
-          data-yearly="990000"
+          data-yearly="79000"
         >
           <span class="absolute -top-3.5 right-6 rounded-pill bg-brand-600 px-3.5 py-1 text-xs font-bold text-white shadow-md">
             Khuyên dùng
@@ -431,7 +431,7 @@
           </div>
 
           <a
-            href="./contact.html"
+            href="./contact.html?plan=pro"
             class="btn btn-primary btn-lg mt-8 w-full text-center shadow-md font-bold"
           >
             Trải nghiệm gói Pro
@@ -444,7 +444,7 @@
           class="card flex h-full flex-col justify-between"
           data-pricing-card
           data-monthly="249000"
-          data-yearly="2490000"
+          data-yearly="199000"
         >
           <div>
             <div class="flex items-center justify-between">
@@ -499,7 +499,7 @@
           </div>
 
           <a
-            href="./contact.html"
+            href="./contact.html?plan=team"
             class="btn btn-ghost mt-8 w-full text-center"
           >
             Liên hệ tư vấn nhóm
@@ -513,10 +513,8 @@
 
     <!-- ============================================================
          BẢNG SO SÁNH TÍNH NĂNG CHI TIẾT
-         - Bọc trong overflow-x-auto + min-w-[720px] để cho cuộn ngang trên màn hình nhỏ
-         - Có thông báo chỉ dẫn người dùng: "Vuốt ngang để xem hết bảng."
          ============================================================ -->
-    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="so-sanh-title">
+    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="so-sanh-title" data-reveal>
 
       <div class="text-center max-w-2xl mx-auto">
         <p class="eyebrow">
@@ -534,8 +532,7 @@
           Xem bảng đối chiếu đầy đủ các tính năng kỹ thuật để đưa ra lựa chọn tối ưu cho bạn.
         </p>
 
-        <!-- Dòng thông báo người dùng theo đúng chuẩn yêu cầu đề bài buổi 3 -->
-        <p class="mt-3 text-sm text-muted dark:text-slate-400 lg:hidden font-medium text-brand-600 dark:text-brand-400">
+        <p class="mt-3 text-sm font-medium text-brand-600 dark:text-brand-400 lg:hidden">
           👉 Vuốt ngang để xem hết bảng.
         </p>
       </div>
@@ -556,10 +553,10 @@
                 Cá nhân (0 ₫)
               </th>
               <th scope="col" class="p-4 sm:p-5 font-bold text-brand-600 dark:text-brand-400 text-center w-1/5 bg-brand-50/50 dark:bg-brand-950/30">
-                Chuyên nghiệp (99k)
+                Chuyên nghiệp (Pro)
               </th>
               <th scope="col" class="p-4 sm:p-5 font-bold text-ink dark:text-white text-center w-1/5">
-                Đội nhóm (249k)
+                Đội nhóm (Team)
               </th>
             </tr>
           </thead>
@@ -670,7 +667,7 @@
     <!-- ============================================================
          FAQ VỀ THANH TOÁN & GÓI CƯỚC
          ============================================================ -->
-    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="pricing-faq-title">
+    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="pricing-faq-title" data-reveal>
 
       <div class="text-center max-w-2xl mx-auto">
         <p class="eyebrow">
@@ -693,7 +690,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>Tôi có thể nâng cấp hoặc hạ gói bất kỳ lúc nào không?</span>
             <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
@@ -711,7 +708,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>Các hình thức thanh toán nào được MindFlow hỗ trợ?</span>
             <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
@@ -729,7 +726,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>MindFlow có xuất hóa đơn điện tử VAT cho công ty không?</span>
             <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
@@ -747,7 +744,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>Có chính sách ưu đãi dành cho học sinh, sinh viên không?</span>
             <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
@@ -767,7 +764,7 @@
     <!-- ============================================================
          CTA BANNER
          ============================================================ -->
-    <section class="section" aria-labelledby="pricing-cta-title">
+    <section class="section" aria-labelledby="pricing-cta-title" data-reveal>
 
       <div class="rounded-card bg-brand-600 px-6 py-12 text-center text-white sm:py-16 dark:bg-brand-700 shadow-xl">
 
@@ -781,7 +778,7 @@
 
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           <a
-            href="./contact.html"
+            href="./contact.html?plan=team"
             class="btn bg-white text-brand-700 hover:bg-brand-50 btn-lg shadow-md font-bold"
           >
             Liên hệ chuyên viên tư vấn
@@ -903,7 +900,7 @@
   <button
     id="to-top"
     type="button"
-    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600"
+    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
     aria-label="Lên đầu trang"
   >
     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -912,7 +909,8 @@
   </button>
 
 
-  <!-- Module JS -->
+  <!-- Module JS & Standalone Bundle -->
+  <script src="./dist/app.js" defer></script>
   <script type="module" src="./src/js/main.js"></script>
 
 </body>

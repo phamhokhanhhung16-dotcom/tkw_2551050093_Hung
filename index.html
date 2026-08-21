@@ -17,7 +17,6 @@
 
   <!-- Dark Mode Script: Chạy sớm ở head để tránh chớp trắng (FOUC) -->
   <script>
-    // Kiểm tra cấu hình Dark Mode từ localStorage hoặc hệ điều hành
     if (
       localStorage.theme === "dark" ||
       (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
@@ -67,32 +66,32 @@
       <!-- Menu Desktop (ẩn dưới lg, hiển thị từ lg trở lên theo chuẩn mobile-first) -->
       <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
         <li>
-          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Tính năng
           </a>
         </li>
 
         <li>
-          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Cách hoạt động
           </a>
         </li>
 
         <li>
-          <a href="./pricing.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+          <a href="#bang-gia" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
             Bảng giá
           </a>
         </li>
 
         <li>
-          <a href="./contact.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
-            Liên hệ
+          <a href="#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Câu hỏi
           </a>
         </li>
 
         <li>
-          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
-            Câu hỏi
+          <a href="./contact.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Liên hệ
           </a>
         </li>
       </ul>
@@ -105,7 +104,7 @@
         <button
           id="theme-toggle"
           type="button"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors cursor-pointer"
           aria-label="Chuyển đổi giao diện sáng/tối"
         >
           <!-- Icon Mặt Trăng (khi ở chế độ Sáng) -->
@@ -145,7 +144,7 @@
 
 
         <!-- Nút CTA chính Desktop -->
-        <a href="./pricing.html" class="btn btn-primary hidden lg:inline-flex">
+        <a href="#bang-gia" class="btn btn-primary hidden lg:inline-flex">
           Dùng thử miễn phí
         </a>
 
@@ -154,7 +153,7 @@
         <button
           type="button"
           id="menu-toggle"
-          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors cursor-pointer"
           aria-expanded="false"
           aria-controls="nav-mobile"
           aria-label="Mở menu"
@@ -185,7 +184,7 @@
       <ul class="flex flex-col gap-1 text-base font-medium">
         <li>
           <a
-            href="./index.html#tinh-nang"
+            href="#tinh-nang"
             class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
             Tính năng
@@ -194,7 +193,7 @@
 
         <li>
           <a
-            href="./index.html#cach-hoat-dong"
+            href="#cach-hoat-dong"
             class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
             Cách hoạt động
@@ -203,10 +202,19 @@
 
         <li>
           <a
-            href="./pricing.html"
+            href="#bang-gia"
             class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
           >
             Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="#cau-hoi"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Câu hỏi thường gặp
           </a>
         </li>
 
@@ -218,19 +226,10 @@
             Liên hệ
           </a>
         </li>
-
-        <li>
-          <a
-            href="./index.html#cau-hoi"
-            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
-          >
-            Câu hỏi thường gặp
-          </a>
-        </li>
       </ul>
 
       <a
-        href="./pricing.html"
+        href="#bang-gia"
         class="btn btn-primary btn-lg mt-4 w-full text-center"
       >
         Dùng thử miễn phí
@@ -247,40 +246,41 @@
 
     <!-- ============================================================
          HERO SECTION
-         - Responsive Mobile-First: Mặc định 1 cột, từ lg trở lên 2 cột (lg:grid-cols-2)
          ============================================================ -->
     <section
-      class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
+      class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-16 pt-12 sm:pt-16"
       aria-labelledby="hero-title"
+      data-reveal
     >
 
       <div>
 
-        <p class="eyebrow">
-          Dành cho cá nhân và nhóm
-        </p>
+        <div class="inline-flex items-center gap-2 rounded-pill bg-brand-50 px-3.5 py-1.5 text-xs font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300 mb-4 border border-brand-200 dark:border-brand-900/60">
+          <span class="h-2 w-2 rounded-full bg-brand-500 animate-pulse"></span>
+          Phiên bản 2.0 — Quản lý tri thức thế hệ mới
+        </div>
 
         <h1
           id="hero-title"
-          class="mt-4 text-4xl font-extrabold leading-[1.15] sm:text-5xl lg:text-6xl text-ink dark:text-white"
+          class="text-4xl font-extrabold leading-[1.15] sm:text-5xl lg:text-6xl text-ink dark:text-white"
         >
           Lưu trữ thông tin.<br />
-          <span class="text-brand-600 dark:text-brand-500">Kết nối tri thức.</span>
+          <span class="text-brand-600 dark:text-brand-400">Kết nối tri thức.</span>
         </h1>
 
-        <p class="mt-6 max-w-lg text-base sm:text-lg text-muted dark:text-slate-400">
+        <p class="mt-6 max-w-lg text-base sm:text-lg text-muted dark:text-slate-400 leading-relaxed">
           MindFlow giúp bạn và đội ngũ tập trung mọi ghi chú học tập,
           công việc, theo dõi mục tiêu và dự án tại một nơi duy nhất
           với khả năng tìm kiếm tức thì.
         </p>
 
         <div class="mt-8 flex flex-wrap gap-3.5">
-          <a href="./pricing.html" class="btn btn-primary btn-lg">
+          <a href="#bang-gia" class="btn btn-primary btn-lg shadow-md">
             Dùng thử miễn phí
           </a>
 
           <a href="#cach-hoat-dong" class="btn btn-ghost btn-lg">
-            Xem cách hoạt động
+            Xem cách hoạt động →
           </a>
         </div>
 
@@ -292,7 +292,7 @@
 
 
       <!-- Demo Card Preview của ứng dụng -->
-      <div class="card mx-auto w-full max-w-md shadow-xl dark:shadow-none border border-line dark:border-slate-800">
+      <div class="card mx-auto w-full max-w-md shadow-xl dark:shadow-none border border-line dark:border-slate-800 relative group hover:border-brand-500/50 transition-all">
 
         <div class="flex items-start justify-between">
           <div>
@@ -331,18 +331,19 @@
 
           <div class="flex justify-between">
             <dt class="text-muted dark:text-slate-400">Trạng thái dữ liệu</dt>
-            <dd class="font-medium text-ink dark:text-slate-200">
-              Đã đồng bộ Cloud
+            <dd class="font-medium text-ink dark:text-slate-200 flex items-center gap-1.5">
+              <span class="h-2 w-2 rounded-full bg-green-500"></span> Đã đồng bộ Cloud
             </dd>
           </div>
         </dl>
 
         <div class="mt-5 flex items-end justify-between border-t border-dashed border-line dark:border-slate-800 pt-5">
-          <span class="text-sm text-muted dark:text-slate-400">
-            Tiến độ dự án
-          </span>
+          <div>
+            <span class="text-xs text-muted dark:text-slate-400 block">Tiến độ hoàn thành</span>
+            <span class="text-sm font-semibold text-ink dark:text-white">8/10 đầu việc</span>
+          </div>
 
-          <span class="font-display text-2xl font-extrabold text-brand-600 dark:text-brand-400">
+          <span class="font-display text-3xl font-extrabold text-brand-600 dark:text-brand-400">
             85%
           </span>
         </div>
@@ -358,6 +359,7 @@
     <section
       aria-labelledby="doitac-title"
       class="border-y border-line bg-white dark:border-slate-800 dark:bg-slate-900/40 py-10 transition-colors"
+      data-reveal
     >
 
       <div class="mx-auto max-w-6xl px-5 text-center">
@@ -370,11 +372,11 @@
         </h2>
 
         <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 font-display text-base font-bold text-slate-400 dark:text-slate-500 sm:gap-x-12">
-          <li class="hover:text-ink dark:hover:text-slate-300 transition-colors">StartupX</li>
-          <li class="hover:text-ink dark:hover:text-slate-300 transition-colors">TechLab Academy</li>
-          <li class="hover:text-ink dark:hover:text-slate-300 transition-colors">Creative Studio</li>
-          <li class="hover:text-ink dark:hover:text-slate-300 transition-colors">EdTech Vietnam</li>
-          <li class="hover:text-ink dark:hover:text-slate-300 transition-colors">DevCommunity</li>
+          <li class="hover:text-brand-600 dark:hover:text-slate-300 transition-colors">StartupX</li>
+          <li class="hover:text-brand-600 dark:hover:text-slate-300 transition-colors">TechLab Academy</li>
+          <li class="hover:text-brand-600 dark:hover:text-slate-300 transition-colors">Creative Studio</li>
+          <li class="hover:text-brand-600 dark:hover:text-slate-300 transition-colors">EdTech Vietnam</li>
+          <li class="hover:text-brand-600 dark:hover:text-slate-300 transition-colors">DevCommunity</li>
         </ul>
 
       </div>
@@ -383,13 +385,13 @@
 
 
     <!-- ============================================================
-         TÍNH NĂNG CỐT LÕI
-         - Responsive: Mặc định 1 cột, sm: 2 cột, lg: 3 cột (sm:grid-cols-2 lg:grid-cols-3)
+         TÍNH NĂNG CỐT LÕI (BỘ LỌC TƯƠNG TÁC & PLAYGROUND DEMO)
          ============================================================ -->
     <section
       id="tinh-nang"
       class="section"
       aria-labelledby="tinh-nang-title"
+      data-reveal
     >
 
       <div class="text-center max-w-2xl mx-auto">
@@ -410,143 +412,375 @@
           thành tài sản trí tuệ giá trị của bạn.
         </p>
 
+        <!-- Bộ lọc phân loại tính năng (Tabs filter tương tác) -->
+        <div data-feature-filters class="mt-8 flex flex-wrap justify-center gap-2">
+          <button
+            type="button"
+            data-filter="all"
+            aria-selected="true"
+            class="tab-btn tab-btn-active"
+          >
+            Tất cả tính năng
+          </button>
+
+          <button
+            type="button"
+            data-filter="personal"
+            aria-selected="false"
+            class="tab-btn tab-btn-inactive"
+          >
+            Cá nhân
+          </button>
+
+          <button
+            type="button"
+            data-filter="team"
+            aria-selected="false"
+            class="tab-btn tab-btn-inactive"
+          >
+            Đội nhóm
+          </button>
+
+          <button
+            type="button"
+            data-filter="ai"
+            aria-selected="false"
+            class="tab-btn tab-btn-inactive"
+          >
+            Graph 3D & Liên kết
+          </button>
+
+          <button
+            type="button"
+            data-filter="security"
+            aria-selected="false"
+            class="tab-btn tab-btn-inactive"
+          >
+            Bảo mật E2EE
+          </button>
+        </div>
+
       </div>
 
 
-      <!-- Lưới 6 tính năng -->
-      <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!-- Lưới 6 thẻ tính năng tương tác -->
+      <ul class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="personal"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Lưu trữ tập trung
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Lưu trữ tập trung
+              </h3>
+              <span class="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[10px]">Cá nhân</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Gom nhóm mọi thông tin ghi chú học tập, tài liệu công việc
-            và ý tưởng cá nhân về một nơi duy nhất.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Gom nhóm mọi thông tin ghi chú học tập, tài liệu công việc
+              và ý tưởng cá nhân về một nơi duy nhất.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Hỗ trợ Markdown & Code Snippets
+          </div>
         </li>
 
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="personal"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Tìm kiếm siêu tốc
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Tìm kiếm siêu tốc
+              </h3>
+              <span class="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 text-[10px]">Cơ bản</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Truy xuất chính xác thông tin chỉ trong vài miligiây
-            nhờ công cụ tìm kiếm toàn văn bản và bộ lọc thông minh.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Truy xuất chính xác thông tin chỉ trong vài miligiây
+              nhờ công cụ tìm kiếm toàn văn bản và bộ lọc thông minh.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Phím tắt tìm kiếm Ctrl + K tức thì
+          </div>
         </li>
 
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M13 10V3L4 14h7v7l9-11h-7z"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="ai"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Kết nối tri thức
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Kết nối tri thức
+              </h3>
+              <span class="badge bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-[10px]">Graph View 3D</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Xây dựng mạng lưới liên kết giữa các ghi chú (Backlinks),
-            biến thông tin rời rạc thành sơ đồ tri thức Graph View.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Xây dựng mạng lưới liên kết giữa các ghi chú (Backlinks),
+              biến thông tin rời rạc thành sơ đồ tri thức Graph View đa chiều.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Liên kết 2 chiều tự động [[Wiki-link]]
+          </div>
         </li>
 
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="team"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Tăng năng suất 40%
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Cộng tác thời gian thực
+              </h3>
+              <span class="badge bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 text-[10px]">Đội nhóm</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Tiết kiệm hàng giờ tìm kiếm thông tin mỗi ngày,
-            giúp bạn tập trung hoàn toàn vào công việc tạo giá trị.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Dễ dàng chia sẻ không gian làm việc cho nhóm, phân quyền
+              chỉnh sửa và thảo luận ngay trên thẻ ghi chú.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Đồng bộ trực tiếp không xung đột dữ liệu
+          </div>
         </li>
 
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="personal"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Theo dõi mục tiêu & dự án
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Theo dõi mục tiêu & dự án
+              </h3>
+              <span class="badge bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-[10px]">Hiệu suất</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Gắn danh sách công việc (To-do), quản lý tiến độ dự án
-            trực quan cùng đội ngũ làm việc thực tế.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Gắn danh sách công việc (To-do), quản lý tiến độ dự án
+              trực quan cùng đội ngũ làm việc thực tế.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Kanban board & Biểu đồ tiến độ
+          </div>
         </li>
 
 
-        <li class="card hover:border-brand-500/50 transition-colors">
-          <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
-            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"
-              />
-            </svg>
-          </span>
+        <li
+          data-feature-card
+          data-category="security"
+          class="card hover:border-brand-500/50 hover:shadow-md transition-all flex flex-col justify-between"
+        >
+          <div>
+            <span class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/60 dark:text-brand-400">
+              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                />
+              </svg>
+            </span>
 
-          <h3 class="text-lg font-bold text-ink dark:text-white">
-            Cộng tác thời gian thực
-          </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-ink dark:text-white">
+                Bảo mật mã hóa E2EE
+              </h3>
+              <span class="badge bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 text-[10px]">AES-256</span>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Dễ dàng chia sẻ không gian làm việc cho nhóm, phân quyền
-            chỉnh sửa và thảo luận ngay trên thẻ ghi chú.
-          </p>
+            <p class="mt-2 text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Mã hóa dữ liệu đầu cuối chuẩn quân sự AES-256. Chỉ bạn và người được ủy quyền
+              mới có chìa khóa giải mã nội dung.
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-line dark:border-slate-800/80 text-xs text-brand-600 dark:text-brand-400 font-medium">
+            ✓ Sao lưu tự động & Khôi phục phiên bản
+          </div>
         </li>
 
       </ul>
+
+
+      <!-- KHUNG TRẢI NGHIỆM TƯƠNG TÁC TÍNH NĂNG (INTERACTIVE PLAYGROUND) -->
+      <div class="mt-12 card p-6 sm:p-8 bg-gradient-to-br from-white to-brand-50/40 dark:from-slate-900 dark:to-slate-900/60 border border-line dark:border-slate-800 shadow-md">
+
+        <div class="flex flex-col lg:flex-row gap-8 items-start justify-between">
+
+          <!-- Khối nhập liệu thử nghiệm -->
+          <div class="w-full lg:w-1/2">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+              <span>⚡</span> Trải nghiệm thử tính năng ghi chú nhanh
+            </div>
+
+            <h3 class="text-xl font-bold text-ink dark:text-white mt-1">
+              Tạo và phân loại ghi chú tức thì
+            </h3>
+
+            <p class="mt-2 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+              Nhập thử tiêu đề ghi chú bên dưới để xem hệ thống tự động gắn thẻ và cập nhật trực tiếp theo thời gian thực.
+            </p>
+
+            <div class="mt-5 space-y-3">
+              <div>
+                <label for="demo-note-input" class="field-label text-xs">Tiêu đề ghi chú</label>
+                <input
+                  id="demo-note-input"
+                  type="text"
+                  placeholder="Ví dụ: Ý tưởng thiết kế giao diện Dark Mode..."
+                  class="field-input text-sm"
+                />
+              </div>
+
+              <div class="flex gap-3">
+                <div class="w-2/3">
+                  <label for="demo-tag-select" class="field-label text-xs">Gắn thẻ chủ đề</label>
+                  <select id="demo-tag-select" class="field-input text-sm">
+                    <option value="#DuAn">#DuAn (Dự án)</option>
+                    <option value="#HocTap">#HocTap (Học tập)</option>
+                    <option value="#YTuong">#YTuong (Ý tưởng)</option>
+                    <option value="#CongViec">#CongViec (Công việc)</option>
+                  </select>
+                </div>
+
+                <div class="w-1/3 flex items-end">
+                  <button
+                    id="demo-add-btn"
+                    type="button"
+                    class="btn btn-primary w-full py-3 text-xs sm:text-sm font-bold"
+                  >
+                    + Lưu thử
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khối xem trước trực tiếp (Live Preview Card) -->
+          <div class="w-full lg:w-1/2 rounded-2xl border border-line bg-white p-5 dark:border-slate-800 dark:bg-slate-950/80 shadow-sm">
+            <div class="flex items-center justify-between border-b border-line dark:border-slate-800 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="h-3 w-3 rounded-full bg-red-400"></span>
+                <span class="h-3 w-3 rounded-full bg-yellow-400"></span>
+                <span class="h-3 w-3 rounded-full bg-green-400"></span>
+                <span class="text-xs font-semibold text-muted dark:text-slate-400 ml-2">Vault Preview</span>
+              </div>
+              <span id="demo-preview-time" class="text-[11px] text-muted dark:text-slate-500">Đang hoạt động</span>
+            </div>
+
+            <!-- Thẻ đang chỉnh sửa -->
+            <div class="mt-4 p-3.5 rounded-xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-200/70 dark:border-brand-900/40">
+              <div class="flex items-center justify-between">
+                <span id="demo-preview-tag" class="badge bg-brand-600 text-white text-[10px]">#DuAn</span>
+                <span class="text-[10px] text-brand-600 dark:text-brand-400 font-medium">● Đang soạn thảo</span>
+              </div>
+              <h4 id="demo-preview-title" class="font-bold text-sm sm:text-base text-ink dark:text-white mt-1.5 break-words">
+                Kế hoạch phát triển dự án Q3/2026
+              </h4>
+            </div>
+
+            <!-- Danh sách ghi chú mẫu đã lưu -->
+            <p class="text-xs font-semibold text-muted dark:text-slate-400 mt-4 mb-2">Ghi chú gần đây trong kho:</p>
+            <ul id="demo-note-list" class="space-y-2">
+              <li class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-line dark:border-slate-700/60 text-xs">
+                <div class="flex items-center gap-2 truncate">
+                  <span class="h-2 w-2 rounded-full bg-brand-500 shrink-0"></span>
+                  <span class="font-medium text-ink dark:text-white truncate">Tài liệu ôn tập môn Thiết kế Web</span>
+                  <span class="badge bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-[9px]">#HocTap</span>
+                </div>
+                <span class="text-muted dark:text-slate-400 text-[10px] shrink-0 ml-2">10 phút trước</span>
+              </li>
+              <li class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-line dark:border-slate-700/60 text-xs">
+                <div class="flex items-center gap-2 truncate">
+                  <span class="h-2 w-2 rounded-full bg-brand-500 shrink-0"></span>
+                  <span class="font-medium text-ink dark:text-white truncate">Nghiên cứu kiến trúc Graph 3D</span>
+                  <span class="badge bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-[9px]">#YTuong</span>
+                </div>
+                <span class="text-muted dark:text-slate-400 text-[10px] shrink-0 ml-2">1 giờ trước</span>
+              </li>
+            </ul>
+
+          </div>
+
+        </div>
+
+      </div>
 
     </section>
 
 
     <!-- ============================================================
-         CÁCH HOẠT ĐỘNG (3 BƯỚC ĐƠN GIẢN)
+         CÁCH HOẠT ĐỘNG (WALKTHROUGH 3 BƯỚC TƯƠNG TÁC TRỰC QUAN)
          ============================================================ -->
     <section
       id="cach-hoat-dong"
       class="section border-t border-line dark:border-slate-800"
       aria-labelledby="cach-title"
+      data-reveal
     >
 
       <div class="text-center max-w-2xl mx-auto">
@@ -560,59 +794,199 @@
         >
           Xây dựng bộ não thứ hai qua 3 bước đơn giản
         </h2>
+
+        <p class="mt-3 text-muted dark:text-slate-400">
+          Khám phá quy trình quản lý tri thức chuẩn mực giúp biến thông tin thành hành động.
+        </p>
       </div>
 
 
-      <ol class="mt-12 grid gap-6 sm:grid-cols-3">
+      <!-- Giao diện Walkthrough 3 bước tương tác: Cột trái nút chọn bước, Cột phải mô phỏng trực tiếp -->
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1.3fr] items-center">
 
-        <li class="card relative">
-          <span class="font-display text-5xl font-extrabold text-brand-600/20 dark:text-brand-400/20">
-            01
-          </span>
+        <!-- Cột trái: 3 nút chọn bước tương tác -->
+        <div class="space-y-4">
 
-          <h3 class="mt-3 text-lg font-bold text-ink dark:text-white">
-            Thu thập & Ghi chép
-          </h3>
+          <button
+            type="button"
+            data-step-target="1"
+            aria-selected="true"
+            class="step-btn step-btn-active group"
+          >
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-600 text-white font-display text-lg font-bold shadow-sm">
+              01
+            </span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-ink dark:text-white">
+                Thu thập & Ghi chép tức thì
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Lưu lại bài học, trích đoạn sách hoặc ý tưởng bất chợt từ mọi thiết bị với phím tắt một chạm.
+              </p>
+            </div>
+          </button>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Lưu lại bài học, tài liệu họp hay ý tưởng bất chợt
-            từ máy tính hoặc điện thoại với phím tắt tức thì.
-          </p>
-        </li>
+          <button
+            type="button"
+            data-step-target="2"
+            aria-selected="false"
+            class="step-btn step-btn-inactive group"
+          >
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-200 dark:bg-slate-800 text-ink dark:text-white font-display text-lg font-bold">
+              02
+            </span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-ink dark:text-white">
+                Phân loại & Liên kết tri thức
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Gắn thẻ thông minh và tạo liên kết hai chiều [[Wiki-link]] để tự động xây dựng mạng lưới tri thức 3D.
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            data-step-target="3"
+            aria-selected="false"
+            class="step-btn step-btn-inactive group"
+          >
+            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-200 dark:bg-slate-800 text-ink dark:text-white font-display text-lg font-bold">
+              03
+            </span>
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-ink dark:text-white">
+                Ứng dụng & Thực thi công việc
+              </h3>
+              <p class="mt-1 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+                Chuyển hóa ghi chú thành danh sách việc cần làm (To-do), phân công và theo dõi tiến độ hoàn thành.
+              </p>
+            </div>
+          </button>
+
+        </div>
 
 
-        <li class="card relative">
-          <span class="font-display text-5xl font-extrabold text-brand-600/20 dark:text-brand-400/20">
-            02
-          </span>
+        <!-- Cột phải: Khung mô phỏng tương tác động theo từng bước -->
+        <div class="card p-6 sm:p-8 bg-slate-50 dark:bg-slate-900 border border-line dark:border-slate-800 min-h-[360px] flex items-center justify-center">
 
-          <h3 class="mt-3 text-lg font-bold text-ink dark:text-white">
-            Phân loại & Liên kết
-          </h3>
+          <!-- Panel Bước 1: Mô phỏng Thu thập -->
+          <div data-step-panel="1" class="w-full space-y-4 animate-fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-line dark:border-slate-800">
+              <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Mô phỏng Bước 01: Thu thập nhanh</span>
+              <kbd class="px-2 py-1 rounded bg-white dark:bg-slate-800 border border-line dark:border-slate-700 text-[11px] font-mono text-muted dark:text-slate-300">Ctrl + N</kbd>
+            </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Thêm thẻ (Tag), tạo liên kết hai chiều giữa các bài viết
-            để tự động hệ thống hóa tri thức đa chiều.
-          </p>
-        </li>
+            <div class="rounded-xl border border-line bg-white p-4 dark:border-slate-800 dark:bg-slate-950 shadow-sm space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="h-2 w-2 rounded-full bg-green-500"></span>
+                <span class="text-xs font-semibold text-ink dark:text-white">Trình soạn thảo tức thì</span>
+              </div>
+              <p class="text-sm font-semibold text-ink dark:text-white">
+                # Họp chiến lược sản phẩm Q3
+              </p>
+              <p class="text-xs text-muted dark:text-slate-400 leading-relaxed">
+                - Tối ưu hóa hiệu suất tìm kiếm toàn văn bản<br />
+                - Bổ sung biểu đồ Graph View tương tác cho nhóm<br />
+                - Đồng bộ hóa dữ liệu thời gian thực trên Cloud
+              </p>
+              <div class="flex gap-1.5 pt-2 border-t border-line dark:border-slate-800 text-[11px]">
+                <span class="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">#Hop</span>
+                <span class="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">#ChienLuoc</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-center text-muted dark:text-slate-400 italic">
+              💡 Ghi chú được tự động lưu sau mỗi ký tự gõ phím.
+            </p>
+          </div>
 
 
-        <li class="card relative">
-          <span class="font-display text-5xl font-extrabold text-brand-600/20 dark:text-brand-400/20">
-            03
-          </span>
+          <!-- Panel Bước 2: Mô phỏng Liên kết Graph View -->
+          <div data-step-panel="2" class="w-full space-y-4 hidden animate-fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-line dark:border-slate-800">
+              <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Mô phỏng Bước 02: Sơ đồ liên kết</span>
+              <span class="badge bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 text-xs font-semibold">Graph Active</span>
+            </div>
 
-          <h3 class="mt-3 text-lg font-bold text-ink dark:text-white">
-            Ứng dụng & Thực thi
-          </h3>
+            <div class="rounded-xl border border-line bg-white p-6 dark:border-slate-800 dark:bg-slate-950 shadow-sm relative h-52 flex items-center justify-center overflow-hidden">
+              <!-- Nút Trung tâm -->
+              <div class="absolute z-10 rounded-2xl bg-brand-600 px-4 py-2 text-xs font-bold text-white shadow-lg">
+                Thiết Kế Web
+              </div>
 
-          <p class="mt-2 text-sm text-muted dark:text-slate-400">
-            Chuyển đổi ghi chú thành danh sách công việc, phân công
-            và quản lý tiến độ hoàn thành dự án hiệu quả.
-          </p>
-        </li>
+              <!-- Các nút vệ tinh liên kết xung quanh -->
+              <div class="absolute top-4 left-6 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-slate-200 shadow-sm border border-line dark:border-slate-700">
+                [[Responsive]]
+              </div>
 
-      </ol>
+              <div class="absolute bottom-4 left-8 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-slate-200 shadow-sm border border-line dark:border-slate-700">
+                [[Dark Mode]]
+              </div>
+
+              <div class="absolute top-6 right-6 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-slate-200 shadow-sm border border-line dark:border-slate-700">
+                [[Components]]
+              </div>
+
+              <div class="absolute bottom-5 right-8 rounded-xl bg-slate-100 dark:bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-ink dark:text-slate-200 shadow-sm border border-line dark:border-slate-700">
+                [[Accessibility]]
+              </div>
+
+              <!-- Đường liên kết SVG -->
+              <svg class="absolute inset-0 h-full w-full stroke-brand-400/40 dark:stroke-brand-500/30" stroke-width="2" stroke-dasharray="4 4">
+                <line x1="50%" y1="50%" x2="25%" y2="20%" />
+                <line x1="50%" y1="50%" x2="25%" y2="80%" />
+                <line x1="50%" y1="50%" x2="75%" y2="25%" />
+                <line x1="50%" y1="50%" x2="75%" y2="78%" />
+              </svg>
+            </div>
+
+            <p class="text-xs text-center text-muted dark:text-slate-400 italic">
+              🌐 Khám phá các mối liên hệ ngầm giữa các tài liệu cũ và mới.
+            </p>
+          </div>
+
+
+          <!-- Panel Bước 3: Mô phỏng Checklist Thực thi & Thanh tiến độ -->
+          <div data-step-panel="3" class="w-full space-y-4 hidden animate-fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-line dark:border-slate-800">
+              <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">Mô phỏng Bước 03: Checklist công việc</span>
+              <span class="text-xs font-bold text-ink dark:text-white flex items-center gap-1.5">
+                Tiến độ: <span id="workflow-progress-text" class="text-brand-600 dark:text-brand-400 font-extrabold text-sm">67%</span>
+              </span>
+            </div>
+
+            <!-- Thanh tiến độ trực quan -->
+            <div class="h-2 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="workflow-progress-bar" class="h-full bg-brand-600 transition-all duration-300 w-2/3"></div>
+            </div>
+
+            <!-- Danh sách công việc có thể bấm check thử -->
+            <div class="rounded-xl border border-line bg-white p-4 dark:border-slate-800 dark:bg-slate-950 shadow-sm space-y-2.5 text-xs sm:text-sm">
+              <label class="flex items-center gap-2.5 cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg">
+                <input type="checkbox" data-todo-checkbox checked class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-500 cursor-pointer" />
+                <span class="text-ink dark:text-slate-200">Xây dựng hệ thống Design Tokens màu sắc</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg">
+                <input type="checkbox" data-todo-checkbox checked class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-500 cursor-pointer" />
+                <span class="text-ink dark:text-slate-200">Hoàn thiện tính năng chuyển đổi Sáng / Tối</span>
+              </label>
+
+              <label class="flex items-center gap-2.5 cursor-pointer p-1.5 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-lg">
+                <input type="checkbox" data-todo-checkbox class="h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-500 cursor-pointer" />
+                <span class="text-ink dark:text-slate-200">Kiểm thử chuẩn Accessibility trên trình đọc màn hình</span>
+              </label>
+            </div>
+
+            <p class="text-xs text-center text-muted dark:text-slate-400 italic">
+              👆 Bấm vào các ô checkbox phía trên để thử cập nhật tiến độ dự án.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
 
     </section>
 
@@ -623,6 +997,7 @@
     <section
       class="border-y border-line bg-white dark:border-slate-800 dark:bg-slate-900/40 py-14 transition-colors"
       aria-labelledby="solieu-title"
+      data-reveal
     >
 
       <div class="mx-auto max-w-6xl px-5">
@@ -673,11 +1048,12 @@
 
 
     <!-- ============================================================
-         SLIDER CẢM NHẬN KHÁCH HÀNG
+         SLIDER CẢM NHẬN KHÁCH HÀNG (VỚI DOTS & TOUCH SWIPE)
          ============================================================ -->
     <section
       class="section"
       aria-labelledby="camnhan-title"
+      data-reveal
     >
 
       <div class="text-center max-w-2xl mx-auto">
@@ -692,6 +1068,10 @@
         >
           Khách hàng nói gì về MindFlow
         </h2>
+
+        <p class="mt-2 text-sm text-muted dark:text-slate-400">
+          Trải nghiệm thực tế từ các chuyên gia, sinh viên và đội ngũ khởi nghiệp.
+        </p>
 
       </div>
 
@@ -712,23 +1092,29 @@
             data-slide
             class="w-full shrink-0 px-2"
           >
-            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between">
-              <blockquote class="text-base text-muted dark:text-slate-300 italic">
+            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between shadow-md">
+              <blockquote class="text-base sm:text-lg text-ink dark:text-slate-200 italic leading-relaxed">
                 "MindFlow giúp tôi kết nối các tài liệu học tập một cách kỳ diệu.
-                Việc ôn tập và tìm lại kiến thức cũ chưa bao giờ nhanh đến thế."
+                Việc ôn tập và tìm lại kiến thức cũ chưa bao giờ nhanh và dễ dàng đến thế!"
               </blockquote>
 
-              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center gap-3">
-                <div class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-bold">
-                  LN
+              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="grid h-11 w-11 place-items-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-bold text-sm">
+                    LN
+                  </div>
+                  <div>
+                    <span class="block font-bold text-ink dark:text-white text-sm">
+                      Lê Minh Nhật
+                    </span>
+                    <cite class="text-xs text-muted dark:text-slate-400 not-italic">
+                      Sinh viên Đại học Y Dược TP.HCM
+                    </cite>
+                  </div>
                 </div>
-                <div>
-                  <span class="block font-semibold text-ink dark:text-white text-sm">
-                    Lê Minh Nhật
-                  </span>
-                  <cite class="text-xs text-muted dark:text-slate-400 not-italic">
-                    Sinh viên Đại học Y Dược
-                  </cite>
+
+                <div class="flex text-amber-400 text-sm">
+                  ★★★★★
                 </div>
               </figcaption>
             </figure>
@@ -740,23 +1126,29 @@
             class="w-full shrink-0 px-2"
             inert
           >
-            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between">
-              <blockquote class="text-base text-muted dark:text-slate-300 italic">
+            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between shadow-md">
+              <blockquote class="text-base sm:text-lg text-ink dark:text-slate-200 italic leading-relaxed">
                 "Đội ngũ của chúng tôi tiết kiệm hàng giờ đồng hồ mỗi tuần.
-                Mọi mục tiêu dự án và quy trình làm việc đều minh bạch trên phần mềm."
+                Mọi mục tiêu dự án, quy trình làm việc và tài liệu bàn giao đều minh bạch trên phần mềm."
               </blockquote>
 
-              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center gap-3">
-                <div class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-bold">
-                  HA
+              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="grid h-11 w-11 place-items-center rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300 font-bold text-sm">
+                    HA
+                  </div>
+                  <div>
+                    <span class="block font-bold text-ink dark:text-white text-sm">
+                      Phạm Hoàng Anh
+                    </span>
+                    <cite class="text-xs text-muted dark:text-slate-400 not-italic">
+                      Product Manager tại TechCorp Vietnam
+                    </cite>
+                  </div>
                 </div>
-                <div>
-                  <span class="block font-semibold text-ink dark:text-white text-sm">
-                    Phạm Hoàng Anh
-                  </span>
-                  <cite class="text-xs text-muted dark:text-slate-400 not-italic">
-                    Product Manager tại TechCorp
-                  </cite>
+
+                <div class="flex text-amber-400 text-sm">
+                  ★★★★★
                 </div>
               </figcaption>
             </figure>
@@ -768,23 +1160,29 @@
             class="w-full shrink-0 px-2"
             inert
           >
-            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between">
-              <blockquote class="text-base text-muted dark:text-slate-300 italic">
+            <figure class="card mx-auto h-full max-w-2xl flex flex-col justify-between shadow-md">
+              <blockquote class="text-base sm:text-lg text-ink dark:text-slate-200 italic leading-relaxed">
                 "Giao diện tối giản, khả năng tìm kiếm tức thì và hệ thống
-                liên kết ghi chú cực kỳ mạnh mẽ. Một công cụ không thể thiếu!"
+                liên kết ghi chú 3D cực kỳ mạnh mẽ. Một công cụ không thể thiếu cho người làm sáng tạo!"
               </blockquote>
 
-              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center gap-3">
-                <div class="grid h-10 w-10 place-items-center rounded-full bg-brand-100 text-brand-700 dark:bg-brand-950 dark:text-brand-300 font-bold">
-                  KL
+              <figcaption class="mt-6 border-t border-line dark:border-slate-800 pt-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="grid h-11 w-11 place-items-center rounded-full bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 font-bold text-sm">
+                    KL
+                  </div>
+                  <div>
+                    <span class="block font-bold text-ink dark:text-white text-sm">
+                      Trần Khánh Linh
+                    </span>
+                    <cite class="text-xs text-muted dark:text-slate-400 not-italic">
+                      Content Creator & Nghiên cứu sinh
+                    </cite>
+                  </div>
                 </div>
-                <div>
-                  <span class="block font-semibold text-ink dark:text-white text-sm">
-                    Trần Khánh Linh
-                  </span>
-                  <cite class="text-xs text-muted dark:text-slate-400 not-italic">
-                    Content Creator & Nghiên cứu sinh
-                  </cite>
+
+                <div class="flex text-amber-400 text-sm">
+                  ★★★★★
                 </div>
               </figcaption>
             </figure>
@@ -793,12 +1191,16 @@
         </ul>
 
 
-        <!-- Slider Controls -->
-        <div class="mt-8 flex justify-center gap-3">
+        <!-- Chấm tròn điều hướng (Dot Indicators) -->
+        <div data-slider-dots class="mt-6 flex justify-center items-center gap-2"></div>
+
+
+        <!-- Nút điều hướng Prev / Next -->
+        <div class="mt-6 flex justify-center gap-3">
           <button
             type="button"
             data-slider-prev
-            class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+            class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             aria-label="Slide đánh giá trước"
           >
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -809,7 +1211,7 @@
           <button
             type="button"
             data-slider-next
-            class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors"
+            class="grid h-11 w-11 place-items-center rounded-full border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
             aria-label="Slide đánh giá tiếp theo"
           >
             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -824,12 +1226,13 @@
 
 
     <!-- ============================================================
-         BẢNG GIÁ TÓM TẮT
+         BẢNG GIÁ TÓM TẮT (VỚI TOGGLE THÁNG / NĂM HOÀN HẢO)
          ============================================================ -->
     <section
       id="bang-gia"
       class="section border-t border-line dark:border-slate-800"
       aria-labelledby="gia-title"
+      data-reveal
     >
 
       <div class="text-center max-w-2xl mx-auto">
@@ -855,7 +1258,7 @@
 
       <!-- Pricing Switch Toggle (Tháng / Năm) -->
       <div class="mt-8 flex items-center justify-center gap-3">
-        <span class="text-sm font-medium text-ink dark:text-slate-200">
+        <span class="text-sm font-semibold text-ink dark:text-slate-200">
           Thanh toán Tháng
         </span>
 
@@ -873,9 +1276,9 @@
           ></span>
         </button>
 
-        <span class="text-sm font-medium text-ink dark:text-slate-200 flex items-center gap-1.5">
+        <span class="text-sm font-semibold text-ink dark:text-slate-200 flex items-center gap-1.5">
           Thanh toán Năm
-          <span class="badge bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-[10px]">
+          <span class="badge bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-[11px]">
             Tiết kiệm 20%
           </span>
         </span>
@@ -893,12 +1296,17 @@
           data-yearly="0"
         >
           <div>
-            <h3 class="text-xl font-bold text-ink dark:text-white">
-              Cá nhân
-            </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold text-ink dark:text-white">
+                Cá nhân
+              </h3>
+              <span class="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Miễn phí
+              </span>
+            </div>
 
             <p class="mt-2 text-sm text-muted dark:text-slate-400">
-              Dành cho học sinh, sinh viên và cá nhân trải nghiệm.
+              Dành cho học sinh, sinh viên và cá nhân bắt đầu xây dựng thói quen ghi chép.
             </p>
 
             <p
@@ -906,29 +1314,29 @@
               data-price
             >
               0 ₫
-              <span class="text-sm font-normal text-muted dark:text-slate-400">
+              <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>
                 /tháng
               </span>
             </p>
 
             <ul class="mt-6 space-y-3 text-sm text-muted dark:text-slate-300">
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Ghi chú cơ bản không giới hạn
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Ghi chú cơ bản không giới hạn
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Đồng bộ tối đa 2 thiết bị
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Đồng bộ tối đa 2 thiết bị
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Tìm kiếm nhanh toàn văn bản
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Tìm kiếm nhanh toàn văn bản
               </li>
             </ul>
           </div>
 
           <a
-            href="./pricing.html"
+            href="./contact.html?plan=personal"
             class="btn btn-ghost mt-8 w-full text-center"
           >
-            Xem chi tiết
+            Đăng ký miễn phí
           </a>
         </li>
 
@@ -938,16 +1346,21 @@
           class="card flex h-full flex-col justify-between border-2 border-brand-600 dark:border-brand-500 shadow-xl relative"
           data-pricing-card
           data-monthly="99000"
-          data-yearly="990000"
+          data-yearly="79000"
         >
-          <span class="absolute -top-3.5 right-6 rounded-pill bg-brand-600 px-3 py-1 text-xs font-semibold text-white shadow-sm">
+          <span class="absolute -top-3.5 right-6 rounded-pill bg-brand-600 px-3.5 py-1 text-xs font-bold text-white shadow-md">
             Phổ biến nhất
           </span>
 
           <div>
-            <h3 class="text-xl font-bold text-ink dark:text-white">
-              Chuyên nghiệp
-            </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold text-ink dark:text-white">
+                Chuyên nghiệp
+              </h3>
+              <span class="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                Pro
+              </span>
+            </div>
 
             <p class="mt-2 text-sm text-muted dark:text-slate-400">
               Dành cho chuyên gia, nhà nghiên cứu và người sáng tạo.
@@ -958,32 +1371,36 @@
               data-price
             >
               99.000 ₫
-              <span class="text-sm font-normal text-muted dark:text-slate-400">
+              <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>
                 /tháng
               </span>
             </p>
 
+            <p class="mt-1 text-xs text-green-600 dark:text-green-400 font-medium hidden" data-discount-note>
+              ✓ Đã giảm 20% khi thanh toán theo năm
+            </p>
+
             <ul class="mt-6 space-y-3 text-sm text-muted dark:text-slate-300">
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Mọi tính năng gói Cá nhân
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Mọi tính năng gói Cá nhân
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Đồng bộ không giới hạn thiết bị
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Đồng bộ không giới hạn thiết bị
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Graph View liên kết tri thức 3D
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Graph View liên kết tri thức 3D
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Lịch sử phiên bản ghi chú 90 ngày
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Lịch sử phiên bản ghi chú 90 ngày
               </li>
             </ul>
           </div>
 
           <a
-            href="./pricing.html"
-            class="btn btn-primary mt-8 w-full text-center"
+            href="./contact.html?plan=pro"
+            class="btn btn-primary btn-lg mt-8 w-full text-center shadow-md font-bold"
           >
-            Đăng ký gói này
+            Đăng ký gói Pro
           </a>
         </li>
 
@@ -993,12 +1410,17 @@
           class="card flex h-full flex-col justify-between"
           data-pricing-card
           data-monthly="249000"
-          data-yearly="2490000"
+          data-yearly="199000"
         >
           <div>
-            <h3 class="text-xl font-bold text-ink dark:text-white">
-              Đội nhóm
-            </h3>
+            <div class="flex items-center justify-between">
+              <h3 class="text-xl font-bold text-ink dark:text-white">
+                Đội nhóm
+              </h3>
+              <span class="badge bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+                Team
+              </span>
+            </div>
 
             <p class="mt-2 text-sm text-muted dark:text-slate-400">
               Dành cho doanh nghiệp và nhóm làm việc cộng tác chung.
@@ -1009,32 +1431,36 @@
               data-price
             >
               249.000 ₫
-              <span class="text-sm font-normal text-muted dark:text-slate-400">
+              <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>
                 /tháng
               </span>
             </p>
 
+            <p class="mt-1 text-xs text-green-600 dark:text-green-400 font-medium hidden" data-discount-note>
+              ✓ Đã giảm 20% khi thanh toán theo năm
+            </p>
+
             <ul class="mt-6 space-y-3 text-sm text-muted dark:text-slate-300">
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Mọi quyền lợi gói Chuyên nghiệp
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Mọi quyền lợi gói Chuyên nghiệp
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Quản lý & phân quyền thành viên
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Quản lý & phân quyền thành viên
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Không gian làm việc chung (Team Workspace)
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Không gian làm việc chung (Team Workspace)
               </li>
               <li class="flex items-center gap-2">
-                <span class="text-brand-600 dark:text-brand-400">✓</span> Hỗ trợ kỹ thuật ưu tiên 24/7
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span> Hỗ trợ kỹ thuật ưu tiên 24/7
               </li>
             </ul>
           </div>
 
           <a
-            href="./contact.html"
+            href="./contact.html?plan=team"
             class="btn btn-ghost mt-8 w-full text-center"
           >
-            Liên hệ tư vấn
+            Liên hệ tư vấn nhóm
           </a>
         </li>
 
@@ -1050,6 +1476,7 @@
       id="cau-hoi"
       class="section grid gap-10 lg:grid-cols-[1fr_1.4fr]"
       aria-labelledby="faq-title"
+      data-reveal
     >
 
       <div>
@@ -1064,7 +1491,7 @@
           Câu hỏi thường gặp
         </h2>
 
-        <p class="mt-3 text-muted dark:text-slate-400">
+        <p class="mt-3 text-muted dark:text-slate-400 leading-relaxed">
           Bạn vẫn còn thắc mắc? Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng lắng nghe và tư vấn.
         </p>
 
@@ -1086,7 +1513,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>
               Tôi có thể sử dụng MindFlow khi không có mạng (Offline) không?
@@ -1112,7 +1539,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>
               Dữ liệu cá nhân và dự án của tôi có được bảo mật không?
@@ -1138,7 +1565,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>
               Tôi có thể nhập dữ liệu từ các ứng dụng khác như Notion hay Evernote không?
@@ -1164,7 +1591,7 @@
             type="button"
             data-faq-trigger
             aria-expanded="false"
-            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
           >
             <span>
               Chính sách hoàn tiền khi đăng ký gói trả phí như thế nào?
@@ -1189,12 +1616,13 @@
 
 
     <!-- ============================================================
-         CTA BANNER
+         CTA BANNER & NHẬN TƯ VẤN NHANH TRỰC TIẾP TRÊN HOME
          ============================================================ -->
     <section
-      id="cta"
+      id="lien-he"
       class="section"
       aria-labelledby="cta-title"
+      data-reveal
     >
 
       <div class="rounded-card bg-brand-600 px-6 py-12 text-center text-white sm:py-16 dark:bg-brand-700 shadow-xl">
@@ -1211,19 +1639,41 @@
           hiệu quả hơn mỗi ngày cùng MindFlow.
         </p>
 
+        <!-- Form nhận tư vấn nhanh trực tiếp trên Home -->
+        <form id="quick-contact-form" class="mt-8 max-w-md mx-auto flex flex-col sm:flex-row gap-3">
+          <input
+            id="quick-email"
+            type="email"
+            required
+            placeholder="Nhập email của bạn..."
+            class="w-full rounded-pill px-5 py-3 text-sm text-ink bg-white placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-white"
+            aria-label="Địa chỉ email nhận tư vấn"
+          />
+          <button
+            type="submit"
+            class="btn bg-ink text-white hover:bg-slate-800 dark:bg-slate-900 dark:hover:bg-black font-bold shrink-0 px-6 py-3 shadow-md"
+          >
+            Nhận tư vấn
+          </button>
+        </form>
+
+        <div id="quick-form-success" class="hidden mt-4 text-sm font-semibold text-green-200 animate-fade-in">
+          ✓ Cảm ơn bạn! Đội ngũ tư vấn sẽ liên hệ lại qua email trong vòng 24 giờ.
+        </div>
+
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           <a
             href="./pricing.html"
             class="btn bg-white text-brand-700 hover:bg-brand-50 btn-lg shadow-md font-bold"
           >
-            Tạo tài khoản miễn phí
+            Xem bảng giá đầy đủ
           </a>
 
           <a
             href="./contact.html"
             class="btn border border-white/40 text-white hover:bg-white/10 btn-lg"
           >
-            Tư vấn cho đội nhóm
+            Gửi biểu mẫu chi tiết →
           </a>
         </div>
 
@@ -1236,7 +1686,6 @@
 
   <!-- ============================================================
        FOOTER
-       - Responsive Mobile-First: Mặc định 1 cột, sm: 2 cột, lg: 4 cột (sm:grid-cols-2 lg:grid-cols-4)
        ============================================================ -->
   <footer class="border-t border-line bg-white dark:border-slate-800 dark:bg-slate-900/60 py-12 transition-colors">
 
@@ -1275,7 +1724,7 @@
 
         <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
           <li>
-            <a href="./index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <a href="#tinh-nang" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
               Tính năng cốt lõi
             </a>
           </li>
@@ -1287,7 +1736,7 @@
           </li>
 
           <li>
-            <a href="./index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <a href="#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
               Cách hoạt động
             </a>
           </li>
@@ -1306,7 +1755,7 @@
 
         <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
           <li>
-            <a href="./index.html#cau-hoi" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+            <a href="#cau-hoi" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
               Câu hỏi thường gặp
             </a>
           </li>
@@ -1361,7 +1810,7 @@
   <button
     id="to-top"
     type="button"
-    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600"
+    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
     aria-label="Lên đầu trang"
   >
     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -1370,7 +1819,8 @@
   </button>
 
 
-  <!-- JavaScript Chính theo kiến trúc Module -->
+  <!-- JavaScript: Tự động chạy an toàn trong cả môi trường file:// và http:// -->
+  <script src="./dist/app.js" defer></script>
   <script type="module" src="./src/js/main.js"></script>
 
 </body>

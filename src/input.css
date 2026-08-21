@@ -11,10 +11,15 @@
 @theme {
   --color-brand-50: #effaff;
   --color-brand-100: #def4ff;
-  --color-brand-500: #00aee6;
-  --color-brand-600: #00aee6;
-  --color-brand-700: #007aab;
-  --color-brand-900: #065374;
+  --color-brand-200: #b8e8ff;
+  --color-brand-300: #7cd5ff;
+  --color-brand-400: #38beff;
+  --color-brand-500: #0ea5e9;
+  --color-brand-600: #0284c7;
+  --color-brand-700: #0369a1;
+  --color-brand-800: #075985;
+  --color-brand-900: #0c4a6e;
+  --color-brand-950: #082f49;
 
   --color-accent-300: #fcd34d;
   --color-accent-400: #fbbf24;
@@ -40,9 +45,6 @@
 
 /* ============================================================
    LỚP NỀN (BASE LAYER)
-   - Định dạng typography mặc định
-   - Xử lý nền sáng/tối đồng bộ
-   - Focus outline chuẩn tiếp cận
    ============================================================ */
 @layer base {
   html {
@@ -83,73 +85,97 @@
 
 /* ============================================================
    COMPONENTS TÁI SỬ DỤNG (@layer components)
-   - Trích xuất các thành phần giao diện lặp lại từ 3 lần trở lên
-   - Tái sử dụng đồng bộ trên cả 3 trang: index, pricing, contact
    ============================================================ */
 @layer components {
 
-  /* 1. Component Section: Khoảng cách và độ rộng tiêu chuẩn của các khối nội dung */
+  /* 1. Component Section: Khoảng cách và độ rộng tiêu chuẩn */
   .section {
     @apply mx-auto w-full max-w-6xl px-5 py-14 sm:py-20 lg:py-24;
   }
 
   /* 2. Component Eyebrow: Nhãn tiêu đề phụ phía trên heading */
   .eyebrow {
-    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-500;
+    @apply font-display text-xs font-semibold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400;
   }
 
-  /* 3. Component Button cơ sở: Nút bấm chuẩn với hiệu ứng chuyển động */
+  /* 3. Component Button cơ sở */
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-pill px-5 py-2.5 text-sm font-semibold transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  /* 4. Component Button Primary: Nút hành động chính nổi bật */
+  /* 4. Component Button Primary */
   .btn-primary {
-    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:scale-[0.98];
+    @apply bg-brand-600 text-white shadow-sm hover:bg-brand-700 active:scale-[0.98] dark:bg-brand-600 dark:hover:bg-brand-500;
   }
 
-  /* 5. Component Button Ghost: Nút viền phụ trợ hài hòa ở cả light và dark mode */
+  /* 5. Component Button Ghost */
   .btn-ghost {
     @apply border border-line text-ink hover:bg-white active:scale-[0.98] dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800/70;
   }
 
-  /* 6. Component Button Kích Thước Lớn: Dành cho Hero CTA và Form Submit */
+  /* 6. Component Button Kích Thước Lớn */
   .btn-lg {
     @apply px-7 py-3.5 text-base;
   }
 
-  /* 7. Component Card: Thẻ thông tin nền sáng/tối tự động kèm viền thay bóng đổ trên Dark Mode */
+  /* 7. Component Card */
   .card {
-    @apply rounded-card border border-line bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-none transition-colors;
+    @apply rounded-card border border-line bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-none transition-all duration-200;
   }
 
-  /* 8. Component Badge: Huy hiệu trạng thái hoặc tag phân loại */
+  /* 8. Component Badge */
   .badge {
     @apply inline-flex items-center gap-1.5 rounded-pill px-3 py-1 text-xs font-semibold;
   }
 
-  /* 9. Component Field Label: Nhãn cho các ô nhập liệu trong form */
+  /* 9. Component Field Label */
   .field-label {
     @apply block text-sm font-semibold text-ink dark:text-slate-200 mb-1.5 cursor-pointer;
   }
 
-  /* 10. Component Field Input: Ô nhập liệu (text, tel, email, select, textarea) */
+  /* 10. Component Field Input */
   .field-input {
     @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500 transition-colors;
   }
 
-  /* 11. Component Field Hint: Dòng hướng dẫn phụ trợ bên dưới ô nhập */
+  /* 11. Component Field Hint */
   .field-hint {
     @apply mt-1.5 text-xs text-muted dark:text-slate-400;
   }
 
-  /* 12. Component Field Error: Dòng hiển thị lỗi validation tiếp cận chuẩn a11y */
+  /* 12. Component Field Error */
   .field-error {
     @apply mt-1.5 text-xs text-red-600 dark:text-red-400 font-medium empty:hidden;
   }
 
-  /* 13. Component Table Scroll: Khung bọc bảng cho phép cuộn ngang mượt mà trên mobile */
+  /* 13. Component Table Scroll */
   .table-scroll {
     @apply overflow-x-auto rounded-xl border border-line dark:border-slate-800;
+  }
+
+  /* 14. Component Tab Filter Button */
+  .tab-btn {
+    @apply rounded-pill px-4 py-2 text-xs sm:text-sm font-semibold transition-all duration-150 cursor-pointer border border-transparent;
+  }
+
+  .tab-btn-active {
+    @apply bg-brand-600 text-white shadow-sm dark:bg-brand-600 dark:text-white border-transparent;
+  }
+
+  .tab-btn-inactive {
+    @apply bg-slate-100 text-muted hover:bg-slate-200 hover:text-ink dark:bg-slate-800 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-slate-200;
+  }
+
+  /* 15. Component Step Button */
+  .step-btn {
+    @apply flex items-center gap-3.5 rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer w-full;
+  }
+
+  .step-btn-active {
+    @apply border-brand-600 bg-brand-50/70 shadow-sm dark:border-brand-500 dark:bg-slate-900;
+  }
+
+  .step-btn-inactive {
+    @apply border-line bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700;
   }
 }

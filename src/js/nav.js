@@ -1,35 +1,24 @@
 // ============================================================
-// NAVIGATION MODULE (Điều hướng & Mobile Menu & Nút Lên Đầu Trang)
+// NAVIGATION MODULE (Điều hướng & Mobile Menu & Scrollspy & Lên Đầu Trang)
 // ============================================================
 
-// Hàm khởi tạo các tính năng liên quan đến thanh điều hướng và menu
 export function initNav() {
-  // Lấy phần tử nút toggle menu mobile và vùng chứa menu
   const menuToggleBtn = document.getElementById("menu-toggle");
   const navMobile = document.getElementById("nav-mobile");
 
-  // ============================================================
-  // XỬ LÝ MENU MOBILE RESPONSIVE
-  // ============================================================
+  // 1. XỬ LÝ MENU MOBILE RESPONSIVE
   if (menuToggleBtn && navMobile) {
-    // Hàm bật/tắt hiển thị menu mobile
     const toggleMobileMenu = () => {
-      // Đọc trạng thái mở hiện tại qua thuộc tính aria-expanded
       const isExpanded = menuToggleBtn.getAttribute("aria-expanded") === "true";
       const nextState = !isExpanded;
 
-      // Cập nhật thuộc tính hỗ trợ đọc màn hình (Accessibility)
       menuToggleBtn.setAttribute("aria-expanded", String(nextState));
       menuToggleBtn.setAttribute("aria-label", nextState ? "Đóng menu" : "Mở menu");
-
-      // Bật/tắt class hidden để hiển thị menu
       navMobile.classList.toggle("hidden", !nextState);
     };
 
-    // Gắn sự kiện click vào nút mở menu mobile
     menuToggleBtn.addEventListener("click", toggleMobileMenu);
 
-    // Tự động đóng menu khi người dùng click vào một link bên trong menu mobile
     const mobileLinks = navMobile.querySelectorAll("a");
     mobileLinks.forEach((link) => {
       link.addEventListener("click", () => {
@@ -39,7 +28,6 @@ export function initNav() {
       });
     });
 
-    // Tự động đóng menu nếu người dùng thay đổi kích thước màn hình lớn hơn lg (1024px)
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 1024) {
         menuToggleBtn.setAttribute("aria-expanded", "false");
@@ -49,29 +37,21 @@ export function initNav() {
     });
   }
 
-  // ============================================================
-  // XỬ LÝ NÚT LÊN ĐẦU TRANG (TO TOP BUTTON)
-  // ============================================================
+  // 2. XỬ LÝ NÚT LÊN ĐẦU TRANG (TO TOP BUTTON)
   const toTopBtn = document.getElementById("to-top");
-
   if (toTopBtn) {
-    // Hàm kiểm tra vị trí cuộn trang để hiện hoặc ẩn nút
     const handleScroll = () => {
-      // Nếu vị trí cuộn cách đầu trang lớn hơn 300px thì hiển thị nút
       if (window.scrollY > 300) {
         toTopBtn.classList.remove("hidden");
         toTopBtn.classList.add("grid");
       } else {
-        // Ngược lại ẩn nút đi
         toTopBtn.classList.add("hidden");
         toTopBtn.classList.remove("grid");
       }
     };
 
-    // Lắng nghe sự kiện cuộn chuột trên cửa sổ trình duyệt
     window.addEventListener("scroll", handleScroll, { passive: true });
 
-    // Lắng nghe sự kiện click vào nút để cuộn mượt về đầu trang
     toTopBtn.addEventListener("click", () => {
       window.scrollTo({
         top: 0,
@@ -79,4 +59,46 @@ export function initNav() {
       });
     });
   }
+
+  // 3. XỬ LÝ SCROLLSPY (Tự động highlight menu theo vị trí cuộn trên trang chủ)
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll("header nav a[href*='#']");
+
+  if (sections.length > 0 && navLinks.length > 0) {
+    const handleScrollspy = () => {
+      const scrollY = window.scrollY;
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute("id");
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href.endsWith(`#${sectionId}`)) {
+              link.classList.add("text-brand-600", "dark:text-brand-400", "font-bold");
+            } else {
+              link.classList.remove("text-brand-600", "dark:text-brand-400", "font-bold");
+            }
+          });
+        }
+      });
+    };
+
+    window.addEventListener("scroll", handleScrollspy, { passive: true });
+  }
+
+  // 4. XỬ LÝ CUỘN MƯỢT CHO ANCHOR LINKS NỘI BỘ
+  const internalAnchors = document.querySelectorAll('a[href^="#"]:not([href="#"])');
+  internalAnchors.forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href").slice(1);
+      const targetElem = document.getElementById(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  });
 }
