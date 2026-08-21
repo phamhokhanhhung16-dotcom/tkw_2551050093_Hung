@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Liên hệ & Hỗ trợ — MindFlow</title>
+  <meta name="description" content="Liên hệ với đội ngũ MindFlow để được tư vấn gói dịch vụ, hỗ trợ kỹ thuật và giải đáp mọi thắc mắc." />
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Output -->
+  <link rel="stylesheet" href="./dist/output.css" />
+
+  <!-- Dark Mode Script: Chạy sớm để tránh FOUC -->
+  <script>
+    if (
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+</head>
+
+<body class="bg-surface text-ink transition-colors duration-200">
+
+  <!-- Link bỏ qua điều hướng dành cho bàn phím -->
+  <a
+    href="#main"
+    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    Bỏ qua đến nội dung chính
+  </a>
+
+
+  <!-- ============================================================
+       NAVBAR (Thanh điều hướng chính)
+       ============================================================ -->
+  <header class="sticky top-0 z-40 border-b border-line bg-white/90 dark:bg-slate-900/90 dark:border-slate-800 backdrop-blur transition-colors duration-200">
+
+    <nav
+      class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+      aria-label="Điều hướng chính"
+    >
+
+      <!-- Logo thương hiệu -->
+      <a href="./index.html" class="flex items-center gap-2.5 group">
+        <span
+          class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 font-display text-lg font-extrabold text-white shadow-sm transition-transform group-hover:scale-105"
+        >
+          M
+        </span>
+
+        <span class="font-display text-xl font-extrabold tracking-tight text-ink dark:text-white">
+          MindFlow
+        </span>
+      </a>
+
+
+      <!-- Menu Desktop -->
+      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+        <li>
+          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a href="./pricing.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a href="./contact.html" class="font-bold text-brand-600 dark:text-brand-400" aria-current="page">
+            Liên hệ
+          </a>
+        </li>
+
+        <li>
+          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-500 transition-colors">
+            Câu hỏi
+          </a>
+        </li>
+      </ul>
+
+
+      <!-- Nút chức năng bên phải -->
+      <div class="flex items-center gap-2.5">
+
+        <!-- Nút chuyển đổi Dark Mode / Light Mode -->
+        <button
+          id="theme-toggle"
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+        >
+          <svg
+            id="theme-toggle-dark-icon"
+            class="hidden h-5 w-5 text-slate-700 dark:text-slate-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+
+          <svg
+            id="theme-toggle-light-icon"
+            class="hidden h-5 w-5 text-yellow-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+        </button>
+
+
+        <!-- Nút CTA chính Desktop -->
+        <a href="./pricing.html" class="btn btn-primary hidden lg:inline-flex">
+          Dùng thử miễn phí
+        </a>
+
+
+        <!-- Nút Menu Mobile -->
+        <button
+          type="button"
+          id="menu-toggle"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Mở menu"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- Menu Mobile Dropdown -->
+    <div
+      id="nav-mobile"
+      class="hidden border-t border-line bg-white px-5 pb-6 pt-4 dark:border-slate-800 dark:bg-slate-900 lg:hidden"
+    >
+      <ul class="flex flex-col gap-1 text-base font-medium">
+        <li>
+          <a
+            href="./index.html#tinh-nang"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cach-hoat-dong"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./pricing.html"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="block rounded-lg px-3 py-2.5 font-bold text-brand-600 bg-brand-50 dark:bg-brand-950/60 dark:text-brand-400 transition-colors"
+          >
+            Liên hệ
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cau-hoi"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Câu hỏi thường gặp
+          </a>
+        </li>
+      </ul>
+
+      <a
+        href="./pricing.html"
+        class="btn btn-primary btn-lg mt-4 w-full text-center"
+      >
+        Dùng thử miễn phí
+      </a>
+    </div>
+
+  </header>
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main">
+
+    <!-- ============================================================
+         CONTACT HERO & FORM SECTION
+         - Responsive: 1 cột trên mobile, 2 cột trên lg (lg:grid-cols-[1fr_1.3fr])
+         ============================================================ -->
+    <section class="section pt-16 pb-16" aria-labelledby="contact-title">
+
+      <div class="grid gap-12 lg:grid-cols-[1fr_1.35fr] lg:gap-16 items-start">
+
+        <!-- CỘT 1: THÔNG TIN LIÊN HỆ & QUY TRÌNH "SAU KHI GỬI THÌ SAO" -->
+        <div>
+
+          <p class="eyebrow">
+            Liên hệ & Hỗ trợ
+          </p>
+
+          <h1
+            id="contact-title"
+            class="mt-3 text-3xl font-extrabold sm:text-4xl lg:text-5xl text-ink dark:text-white"
+          >
+            Chúng tôi luôn sẵn sàng lắng nghe bạn
+          </h1>
+
+          <p class="mt-4 text-base text-muted dark:text-slate-400 leading-relaxed">
+            Bạn có câu hỏi về tính năng, cần tư vấn gói doanh nghiệp hoặc muốn hỗ trợ kỹ thuật?
+            Hãy để lại tin nhắn hoặc liên hệ trực tiếp qua các kênh dưới đây.
+          </p>
+
+
+          <!-- Danh sách thông tin liên lạc trực tiếp -->
+          <div class="mt-8 space-y-6">
+
+            <!-- Địa chỉ -->
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-sm text-ink dark:text-white">
+                  Địa chỉ văn phòng
+                </h3>
+                <address class="mt-1 text-sm text-muted dark:text-slate-400 not-italic">
+                  Khu Công nghệ cao, P. Tân Phú, TP. Thủ Đức, TP. Hồ Chí Minh
+                </address>
+              </div>
+            </div>
+
+            <!-- Hotline -->
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-sm text-ink dark:text-white">
+                  Hotline tư vấn
+                </h3>
+                <p class="mt-1 text-sm text-muted dark:text-slate-400">
+                  <a href="tel:+842873001234" class="font-medium text-brand-600 dark:text-brand-400 hover:underline">
+                    028 7300 1234
+                  </a>
+                  <span class="block text-xs text-muted dark:text-slate-500 mt-0.5">(8:00 – 17:30, Thứ Hai đến Thứ Sáu)</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-start gap-4">
+              <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950 dark:text-brand-400">
+                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <div>
+                <h3 class="font-bold text-sm text-ink dark:text-white">
+                  Email hỗ trợ
+                </h3>
+                <p class="mt-1 text-sm text-muted dark:text-slate-400">
+                  <a href="mailto:support@mindflow.vn" class="font-medium text-brand-600 dark:text-brand-400 hover:underline">
+                    support@mindflow.vn
+                  </a>
+                  <span class="block text-xs text-muted dark:text-slate-500 mt-0.5">Cam kết phản hồi trong vòng 24 giờ</span>
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- KHỐI "SAU KHI GỬI THÌ SAO" (Yêu cầu bài thực hành) -->
+          <div class="mt-12 rounded-card border border-line bg-white p-6 dark:border-slate-800 dark:bg-slate-900/60 shadow-sm">
+
+            <h2 class="font-bold text-base text-ink dark:text-white flex items-center gap-2">
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-brand-600 text-white text-xs font-extrabold">?</span>
+              Quy trình sau khi gửi yêu cầu
+            </h2>
+
+            <ol class="mt-4 space-y-4 text-sm text-muted dark:text-slate-300">
+              <li class="flex items-start gap-3">
+                <span class="font-bold text-brand-600 dark:text-brand-400">1.</span>
+                <div>
+                  <strong class="text-ink dark:text-white">Xác nhận tự động:</strong>
+                  Hệ thống gửi email xác nhận đã nhận được thông tin trong 5 phút.
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="font-bold text-brand-600 dark:text-brand-400">2.</span>
+                <div>
+                  <strong class="text-ink dark:text-white">Chuyên viên xem xét:</strong>
+                  Bộ phận chuyên trách đánh giá yêu cầu và chuẩn bị giải pháp phù hợp trong 24 giờ.
+                </div>
+              </li>
+
+              <li class="flex items-start gap-3">
+                <span class="font-bold text-brand-600 dark:text-brand-400">3.</span>
+                <div>
+                  <strong class="text-ink dark:text-white">Liên hệ trực tiếp:</strong>
+                  Chuyên viên liên lạc qua điện thoại hoặc email để hướng dẫn chi tiết và cung cấp tài khoản trải nghiệm.
+                </div>
+              </li>
+            </ol>
+
+          </div>
+
+        </div>
+
+
+        <!-- CỘT 2: FORM LIÊN HỆ ĐẠT CHUẨN ACCESSIBILITY (a11y) -->
+        <div class="card p-7 sm:p-9 shadow-xl dark:shadow-none border border-line dark:border-slate-800">
+
+          <h2 class="text-2xl font-bold text-ink dark:text-white">
+            Gửi yêu cầu hỗ trợ
+          </h2>
+
+          <p class="mt-1 text-sm text-muted dark:text-slate-400">
+            Điền đầy đủ thông tin bên dưới, chúng tôi sẽ liên hệ lại với bạn sớm nhất.
+          </p>
+
+          <!-- Thông báo thành công khi gửi form thành công -->
+          <div
+            id="form-success-alert"
+            role="status"
+            aria-live="polite"
+            tabindex="-1"
+            class="hidden mt-6 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-800 dark:border-green-900/50 dark:bg-green-950/60 dark:text-green-300"
+          >
+            <div class="flex items-center gap-2.5 font-bold">
+              <svg class="h-5 w-5 text-green-600 dark:text-green-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Gửi thông tin thành công!
+            </div>
+            <p class="mt-1 text-xs sm:text-sm">
+              Cảm ơn bạn đã liên hệ. Đội ngũ MindFlow sẽ phản hồi trong vòng 24 giờ làm việc.
+            </p>
+          </div>
+
+
+          <!-- Form liên hệ với 6 trường thuộc 5 kiểu khác nhau, tuân thủ 7 tiêu chuẩn a11y -->
+          <form id="contact-form" class="mt-6 space-y-5" novalidate>
+
+            <!-- TRƯỜNG 1: HỌ VÀ TÊN (Kiểu text) -->
+            <div>
+              <label class="field-label" for="ho-ten">
+                Họ và tên <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                class="field-input"
+                id="ho-ten"
+                name="hoTen"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Ví dụ: Nguyễn Văn An"
+                aria-describedby="ho-ten-hint ho-ten-error"
+              />
+
+              <p class="field-hint" id="ho-ten-hint">
+                Vui lòng nhập đầy đủ họ và tên của bạn.
+              </p>
+
+              <p class="field-error" id="ho-ten-error" role="alert"></p>
+            </div>
+
+
+            <!-- TRƯỜNG 2: ĐỊA CHỈ EMAIL (Kiểu email) -->
+            <div>
+              <label class="field-label" for="email">
+                Địa chỉ Email <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                class="field-input"
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="name@company.com"
+                aria-describedby="email-hint email-error"
+              />
+
+              <p class="field-hint" id="email-hint">
+                Chúng tôi sẽ gửi email xác nhận và giải pháp đến địa chỉ này.
+              </p>
+
+              <p class="field-error" id="email-error" role="alert"></p>
+            </div>
+
+
+            <!-- TRƯỜNG 3: SỐ ĐIỆN THOẠI (Kiểu tel + numeric) -->
+            <div>
+              <label class="field-label" for="dien-thoai">
+                Số điện thoại <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+
+              <input
+                class="field-input"
+                id="dien-thoai"
+                name="dienThoai"
+                type="tel"
+                required
+                pattern="0[0-9]{9}"
+                autocomplete="tel"
+                inputmode="numeric"
+                placeholder="Ví dụ: 0912345678"
+                aria-describedby="dien-thoai-hint dien-thoai-error"
+              />
+
+              <p class="field-hint" id="dien-thoai-hint">
+                Chúng tôi gọi qua số này khi cần tư vấn nhanh, không nhắn tin quảng cáo.
+              </p>
+
+              <p class="field-error" id="dien-thoai-error" role="alert"></p>
+            </div>
+
+
+            <!-- TRƯỜNG 4: CHỦ ĐỀ YÊU CẦU (Kiểu select) -->
+            <div>
+              <label class="field-label" for="chu-de">
+                Chủ đề liên hệ <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+
+              <select
+                class="field-input cursor-pointer"
+                id="chu-de"
+                name="chuDe"
+                required
+                aria-describedby="chu-de-hint chu-de-error"
+              >
+                <option value="">-- Chọn chủ đề cần hỗ trợ --</option>
+                <option value="tu-van-goi">Tư vấn chọn gói dịch vụ (Cá nhân / Doanh nghiệp)</option>
+                <option value="ho-tro-ky-thuat">Hỗ trợ kỹ thuật & Lỗi phần mềm</option>
+                <option value="xuat-hoa-don">Yêu cầu xuất hóa đơn VAT điện tử</option>
+                <option value="hop-tac-phat-trien">Hợp tác kinh doanh & Đào tạo</option>
+                <option value="khac">Yêu cầu khác</option>
+              </select>
+
+              <p class="field-hint" id="chu-de-hint">
+                Chọn đúng chủ đề giúp chúng tôi chuyển tiếp tin nhắn đến đúng bộ phận phụ trách.
+              </p>
+
+              <p class="field-error" id="chu-de-error" role="alert"></p>
+            </div>
+
+
+            <!-- TRƯỜNG 5: NỘI DUNG TIN NHẮN (Kiểu textarea) -->
+            <div>
+              <label class="field-label" for="noi-dung">
+                Nội dung tin nhắn <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+
+              <textarea
+                class="field-input"
+                id="noi-dung"
+                name="noiDung"
+                rows="4"
+                required
+                placeholder="Mô tả chi tiết câu hỏi, nhu cầu sử dụng hoặc thắc mắc của bạn..."
+                aria-describedby="noi-dung-hint noi-dung-error"
+              ></textarea>
+
+              <p class="field-hint" id="noi-dung-hint">
+                Nêu rõ nhu cầu cụ thể để chuyên viên có thể chuẩn bị câu trả lời tốt nhất.
+              </p>
+
+              <p class="field-error" id="noi-dung-error" role="alert"></p>
+            </div>
+
+
+            <!-- TRƯỜNG 6: ĐỒNG Ý ĐIỀU KHOẢN (Kiểu checkbox) -->
+            <div class="pt-2">
+              <div class="flex items-start gap-3">
+                <input
+                  id="dong-y"
+                  name="dongY"
+                  type="checkbox"
+                  required
+                  class="mt-1 h-4 w-4 rounded border-line text-brand-600 focus:ring-brand-500 cursor-pointer dark:border-slate-700 dark:bg-slate-900"
+                  aria-describedby="dong-y-hint dong-y-error"
+                />
+
+                <label for="dong-y" class="text-sm text-muted dark:text-slate-300 cursor-pointer">
+                  Tôi đồng ý với <a href="#" class="font-semibold text-brand-600 dark:text-brand-400 underline">Chính sách bảo mật</a> và cho phép MindFlow liên hệ xử lý yêu cầu này.
+                </label>
+              </div>
+
+              <p class="field-hint pl-7" id="dong-y-hint">
+                Thông tin cá nhân của bạn được bảo mật tuyệt đối theo chuẩn AES-256.
+              </p>
+
+              <p class="field-error pl-7" id="dong-y-error" role="alert"></p>
+            </div>
+
+
+            <!-- NÚT GỬI FORM -->
+            <div class="pt-4">
+              <button
+                type="submit"
+                class="btn btn-primary btn-lg w-full text-base font-bold shadow-md"
+              >
+                Gửi tin nhắn liên hệ
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-line bg-white dark:border-slate-800 dark:bg-slate-900/60 py-12 transition-colors">
+
+    <div class="mx-auto max-w-6xl px-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Cột 1 -->
+      <div>
+        <a href="./index.html" class="flex items-center gap-2.5">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white">
+            M
+          </span>
+          <span class="font-display text-lg font-extrabold text-ink dark:text-white">
+            MindFlow
+          </span>
+        </a>
+
+        <p class="mt-4 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+          Phần mềm ghi chú và quản lý kiến thức dành cho cá nhân &
+          đội nhóm tối ưu hóa hiệu suất làm việc.
+        </p>
+      </div>
+
+
+      <!-- Cột 2 -->
+      <nav aria-labelledby="footer-sp">
+        <h3 id="footer-sp" class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Sản phẩm
+        </h3>
+
+        <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
+          <li>
+            <a href="./index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Tính năng cốt lõi
+            </a>
+          </li>
+          <li>
+            <a href="./pricing.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Bảng giá dịch vụ
+            </a>
+          </li>
+          <li>
+            <a href="./index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Cách hoạt động
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+
+      <!-- Cột 3 -->
+      <nav aria-labelledby="footer-ht">
+        <h3 id="footer-ht" class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Hỗ trợ
+        </h3>
+
+        <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
+          <li>
+            <a href="./index.html#cau-hoi" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Câu hỏi thường gặp
+            </a>
+          </li>
+          <li>
+            <a href="tel:+842873001234" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Hotline: 028 7300 1234
+            </a>
+          </li>
+          <li>
+            <a href="mailto:support@mindflow.vn" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              support@mindflow.vn
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+
+      <!-- Cột 4 -->
+      <div>
+        <h3 class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Liên hệ
+        </h3>
+
+        <address class="mt-3 text-sm text-muted dark:text-slate-400 not-italic leading-relaxed">
+          Khu Công nghệ cao, P. Tân Phú<br />
+          TP. Thủ Đức, TP. Hồ Chí Minh<br />
+          <a href="./contact.html" class="inline-block mt-2 font-medium text-brand-600 dark:text-brand-400 hover:underline">
+            Gửi biểu mẫu liên hệ →
+          </a>
+        </address>
+      </div>
+
+    </div>
+
+
+    <div class="mx-auto max-w-6xl px-5 mt-12 pt-6 border-t border-line dark:border-slate-800 text-center text-xs text-muted dark:text-slate-500">
+      <p>
+        © 2026 MindFlow. Bài thực hành môn Thiết kế Web — GVHD: ThS Võ Việt Khoa.
+      </p>
+    </div>
+
+  </footer>
+
+
+  <!-- Nút Cuộn lên đầu trang -->
+  <button
+    id="to-top"
+    type="button"
+    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600"
+    aria-label="Lên đầu trang"
+  >
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+
+  <!-- Module JS -->
+  <script type="module" src="./src/js/main.js"></script>
+
+</body>
+</html>
