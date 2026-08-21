@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Bảng giá dịch vụ — MindFlow</title>
+  <meta name="description" content="Bảng giá các gói dịch vụ MindFlow: Cá nhân, Chuyên nghiệp và Đội nhóm. Chọn gói phù hợp với quy mô quản lý tri thức của bạn." />
+
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Output -->
+  <link rel="stylesheet" href="./dist/output.css" />
+
+  <!-- Dark Mode Script: Chạy sớm để tránh FOUC -->
+  <script>
+    if (
+      localStorage.theme === "dark" ||
+      (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+    ) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+</head>
+
+<body class="bg-surface text-ink transition-colors duration-200">
+
+  <!-- Link bỏ qua điều hướng dành cho bàn phím -->
+  <a
+    href="#main"
+    class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+  >
+    Bỏ qua đến nội dung chính
+  </a>
+
+
+  <!-- ============================================================
+       NAVBAR (Thanh điều hướng chính)
+       ============================================================ -->
+  <header class="sticky top-0 z-40 border-b border-line bg-white/90 dark:bg-slate-900/90 dark:border-slate-800 backdrop-blur transition-colors duration-200">
+
+    <nav
+      class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+      aria-label="Điều hướng chính"
+    >
+
+      <!-- Logo thương hiệu -->
+      <a href="./index.html" class="flex items-center gap-2.5 group">
+        <span
+          class="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 font-display text-lg font-extrabold text-white shadow-sm transition-transform group-hover:scale-105"
+        >
+          M
+        </span>
+
+        <span class="font-display text-xl font-extrabold tracking-tight text-ink dark:text-white">
+          MindFlow
+        </span>
+      </a>
+
+
+      <!-- Menu Desktop -->
+      <ul class="hidden items-center gap-8 text-sm font-medium lg:flex">
+        <li>
+          <a href="./index.html#tinh-nang" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a href="./index.html#cach-hoat-dong" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a href="./pricing.html" class="font-bold text-brand-600 dark:text-brand-400" aria-current="page">
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a href="./index.html#cau-hoi" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Câu hỏi
+          </a>
+        </li>
+
+        <li>
+          <a href="./contact.html" class="text-ink hover:text-brand-600 dark:text-slate-200 dark:hover:text-brand-400 transition-colors">
+            Liên hệ
+          </a>
+        </li>
+      </ul>
+
+
+      <!-- Nút chức năng bên phải -->
+      <div class="flex items-center gap-2.5">
+
+        <!-- Nút chuyển đổi Dark Mode / Light Mode -->
+        <button
+          id="theme-toggle"
+          type="button"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-yellow-400 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+          aria-label="Chuyển đổi giao diện sáng/tối"
+        >
+          <svg
+            id="theme-toggle-dark-icon"
+            class="hidden h-5 w-5 text-slate-700 dark:text-slate-300"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            />
+          </svg>
+
+          <svg
+            id="theme-toggle-light-icon"
+            class="hidden h-5 w-5 text-yellow-400"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
+            />
+          </svg>
+        </button>
+
+
+        <!-- Nút CTA chính Desktop -->
+        <a href="#bang-gia-chi-tiet" class="btn btn-primary hidden lg:inline-flex">
+          Bắt đầu ngay
+        </a>
+
+
+        <!-- Nút Menu Mobile -->
+        <button
+          type="button"
+          id="menu-toggle"
+          class="grid h-10 w-10 place-items-center rounded-pill border border-line bg-white hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 lg:hidden transition-colors cursor-pointer"
+          aria-expanded="false"
+          aria-controls="nav-mobile"
+          aria-label="Mở menu"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+      </div>
+
+    </nav>
+
+
+    <!-- Menu Mobile Dropdown -->
+    <div
+      id="nav-mobile"
+      class="hidden border-t border-line bg-white px-5 pb-6 pt-4 dark:border-slate-800 dark:bg-slate-900 lg:hidden"
+    >
+      <ul class="flex flex-col gap-1 text-base font-medium">
+        <li>
+          <a
+            href="./index.html#tinh-nang"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Tính năng
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cach-hoat-dong"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Cách hoạt động
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./pricing.html"
+            class="block rounded-lg px-3 py-2.5 font-bold text-brand-600 bg-brand-50 dark:bg-brand-950/60 dark:text-brand-400 transition-colors"
+          >
+            Bảng giá
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./index.html#cau-hoi"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Câu hỏi thường gặp
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="./contact.html"
+            class="block rounded-lg px-3 py-2.5 text-ink hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 transition-colors"
+          >
+            Liên hệ
+          </a>
+        </li>
+      </ul>
+
+      <a
+        href="#bang-gia-chi-tiet"
+        class="btn btn-primary btn-lg mt-4 w-full text-center"
+      >
+        Bắt đầu ngay
+      </a>
+    </div>
+
+  </header>
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+       ============================================================ -->
+  <main id="main">
+
+    <!-- ============================================================
+         PRICING HERO
+         ============================================================ -->
+    <section class="section text-center pt-16 pb-10" aria-labelledby="pricing-hero-title" data-reveal>
+
+      <p class="eyebrow">
+        Bảng giá minh bạch & linh hoạt
+      </p>
+
+      <h1
+        id="pricing-hero-title"
+        class="mt-4 text-4xl font-extrabold sm:text-5xl lg:text-6xl text-ink dark:text-white"
+      >
+        Chọn gói hoàn hảo cho <br />
+        <span class="text-brand-600 dark:text-brand-400">bộ não thứ hai</span> của bạn
+      </h1>
+
+      <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-muted dark:text-slate-400">
+        Không phí ẩn, không cam kết dài hạn. Bạn có thể nâng gói, hạ gói hoặc hủy bất kỳ lúc nào chỉ với một cú nhấp chuột.
+      </p>
+
+      <!-- Toggle Chu kỳ thanh toán -->
+      <div class="mt-10 flex items-center justify-center gap-3.5">
+        <span class="text-sm font-semibold text-ink dark:text-slate-200">
+          Thanh toán Tháng
+        </span>
+
+        <button
+          id="pricing-toggle"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          aria-label="Chuyển đổi gói theo tháng hoặc năm"
+          class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 dark:bg-slate-700 aria-checked:bg-brand-600 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-brand-600"
+        >
+          <span
+            data-pricing-knob
+            class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md transition-transform duration-200 translate-x-0"
+          ></span>
+        </button>
+
+        <span class="text-sm font-semibold text-ink dark:text-slate-200 flex items-center gap-1.5">
+          Thanh toán Năm
+          <span class="badge bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 text-[11px]">
+            Tiết kiệm 20%
+          </span>
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         3 GÓI BẢNG GIÁ CHI TIẾT
+         ============================================================ -->
+    <section id="bang-gia-chi-tiet" class="section pt-0 pb-16" aria-label="Danh sách các gói giá" data-reveal>
+
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 items-stretch">
+
+        <!-- Gói Cá nhân -->
+        <div
+          class="card flex h-full flex-col justify-between"
+          data-pricing-card
+          data-monthly="0"
+          data-yearly="0"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-ink dark:text-white">
+                Cá nhân
+              </h2>
+              <span class="badge bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                Miễn phí
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-muted dark:text-slate-400">
+              Phù hợp cho học sinh, sinh viên và người mới bắt đầu xây dựng thói quen ghi chép.
+            </p>
+
+            <div class="mt-6 border-y border-line dark:border-slate-800 py-6">
+              <p class="font-display text-4xl font-extrabold text-ink dark:text-white" data-price>
+                0 ₫
+                <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>/tháng</span>
+              </p>
+              <p class="mt-1 text-xs text-muted dark:text-slate-400">Miễn phí vĩnh viễn</p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-muted dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Tối đa 1.000 ghi chú lưu trữ</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Đồng bộ 2 thiết bị cá nhân</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Dung lượng đính kèm: 500 MB</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Tìm kiếm từ khóa cơ bản</span>
+              </li>
+              <li class="flex items-start gap-2.5 opacity-40">
+                <span>✕</span>
+                <span>Graph View kết nối tri thức 3D</span>
+              </li>
+              <li class="flex items-start gap-2.5 opacity-40">
+                <span>✕</span>
+                <span>Lịch sử phiên bản chỉnh sửa</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="./contact.html?plan=personal"
+            class="btn btn-ghost mt-8 w-full text-center"
+          >
+            Đăng ký miễn phí
+          </a>
+        </div>
+
+
+        <!-- Gói Chuyên nghiệp (Nổi bật) -->
+        <div
+          class="card flex h-full flex-col justify-between border-2 border-brand-600 dark:border-brand-500 shadow-xl relative"
+          data-pricing-card
+          data-monthly="99000"
+          data-yearly="79000"
+        >
+          <span class="absolute -top-3.5 right-6 rounded-pill bg-brand-600 px-3.5 py-1 text-xs font-bold text-white shadow-md">
+            Khuyên dùng
+          </span>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-ink dark:text-white">
+                Chuyên nghiệp
+              </h2>
+              <span class="badge bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                Pro
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-muted dark:text-slate-400">
+              Dành cho chuyên gia, nhà nghiên cứu, lập trình viên và người làm việc trí óc cần tối đa hiệu suất.
+            </p>
+
+            <div class="mt-6 border-y border-line dark:border-slate-800 py-6">
+              <p class="font-display text-4xl font-extrabold text-brand-600 dark:text-brand-400" data-price>
+                99.000 ₫
+                <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>/tháng</span>
+              </p>
+              <p class="mt-1 text-xs text-green-600 dark:text-green-400 font-medium hidden" data-discount-note>
+                ✓ Đã áp dụng giảm 20% khi đóng theo năm
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-muted dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span class="font-medium text-ink dark:text-white">Không giới hạn</span> số lượng ghi chú
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Đồng bộ tức thì mọi thiết bị (iOS, Android, Mac, Windows)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Graph View kết nối tri thức tương tác 3D</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Dung lượng lưu trữ đám mây 20 GB</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Lịch sử phiên bản chi tiết 90 ngày</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Hỗ trợ định dạng Markdown nâng cao & Khối mã code</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="./contact.html?plan=pro"
+            class="btn btn-primary btn-lg mt-8 w-full text-center shadow-md font-bold"
+          >
+            Trải nghiệm gói Pro
+          </a>
+        </div>
+
+
+        <!-- Gói Đội nhóm -->
+        <div
+          class="card flex h-full flex-col justify-between"
+          data-pricing-card
+          data-monthly="249000"
+          data-yearly="199000"
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <h2 class="text-2xl font-bold text-ink dark:text-white">
+                Đội nhóm
+              </h2>
+              <span class="badge bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300">
+                Team
+              </span>
+            </div>
+
+            <p class="mt-2 text-sm text-muted dark:text-slate-400">
+              Dành cho các nhóm khởi nghiệp, phòng ban dự án và doanh nghiệp cần chia sẻ tri thức nội bộ.
+            </p>
+
+            <div class="mt-6 border-y border-line dark:border-slate-800 py-6">
+              <p class="font-display text-4xl font-extrabold text-ink dark:text-white" data-price>
+                249.000 ₫
+                <span class="text-sm font-normal text-muted dark:text-slate-400" data-period>/tháng</span>
+              </p>
+              <p class="mt-1 text-xs text-green-600 dark:text-green-400 font-medium hidden" data-discount-note>
+                ✓ Đã áp dụng giảm 20% khi đóng theo năm
+              </p>
+            </div>
+
+            <ul class="mt-6 space-y-3.5 text-sm text-muted dark:text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span class="font-medium text-ink dark:text-white">Mọi quyền lợi của gói Pro</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Không gian làm việc chung (Team Workspace)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Phân quyền chi tiết (Admin, Editor, Viewer)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Dung lượng 100 GB lưu trữ cho cả nhóm</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>API truy xuất dữ liệu & Tích hợp Webhook</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-brand-600 dark:text-brand-400 font-bold">✓</span>
+                <span>Hỗ trợ kỹ thuật ưu tiên 24/7 & Ký cam kết SLA</span>
+              </li>
+            </ul>
+          </div>
+
+          <a
+            href="./contact.html?plan=team"
+            class="btn btn-ghost mt-8 w-full text-center"
+          >
+            Liên hệ tư vấn nhóm
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         BẢNG SO SÁNH TÍNH NĂNG CHI TIẾT
+         ============================================================ -->
+    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="so-sanh-title" data-reveal>
+
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="eyebrow">
+          So sánh chi tiết
+        </p>
+
+        <h2
+          id="so-sanh-title"
+          class="mt-2 text-3xl font-bold sm:text-4xl text-ink dark:text-white"
+        >
+          So sánh tính năng giữa các gói
+        </h2>
+
+        <p class="mt-3 text-muted dark:text-slate-400">
+          Xem bảng đối chiếu đầy đủ các tính năng kỹ thuật để đưa ra lựa chọn tối ưu cho bạn.
+        </p>
+
+        <p class="mt-3 text-sm font-medium text-brand-600 dark:text-brand-400 lg:hidden">
+          👉 Vuốt ngang để xem hết bảng.
+        </p>
+      </div>
+
+
+      <!-- Khung cuộn ngang bảng so sánh -->
+      <div class="mt-8 table-scroll bg-white dark:bg-slate-900">
+
+        <table class="w-full min-w-[720px] text-left border-collapse text-sm">
+
+          <!-- Header Bảng -->
+          <thead>
+            <tr class="border-b border-line dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
+              <th scope="col" class="p-4 sm:p-5 font-bold text-ink dark:text-white w-1/3">
+                Tính năng / Quyền lợi
+              </th>
+              <th scope="col" class="p-4 sm:p-5 font-bold text-ink dark:text-white text-center w-1/5">
+                Cá nhân (0 ₫)
+              </th>
+              <th scope="col" class="p-4 sm:p-5 font-bold text-brand-600 dark:text-brand-400 text-center w-1/5 bg-brand-50/50 dark:bg-brand-950/30">
+                Chuyên nghiệp (Pro)
+              </th>
+              <th scope="col" class="p-4 sm:p-5 font-bold text-ink dark:text-white text-center w-1/5">
+                Đội nhóm (Team)
+              </th>
+            </tr>
+          </thead>
+
+          <!-- Thân Bảng -->
+          <tbody class="divide-y divide-line dark:divide-slate-800 text-ink dark:text-slate-300">
+
+            <!-- Nhóm 1: Quản lý ghi chép & Tri thức -->
+            <tr class="bg-slate-100/60 dark:bg-slate-800/40">
+              <th colspan="4" class="px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-muted dark:text-slate-400">
+                1. Quản lý ghi chép & Tri thức
+              </th>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Số lượng ghi chú</th>
+              <td class="p-4 text-center">1.000 ghi chú</td>
+              <td class="p-4 text-center font-bold text-brand-600 dark:text-brand-400 bg-brand-50/20 dark:bg-brand-950/10">Không giới hạn</td>
+              <td class="p-4 text-center font-bold">Không giới hạn</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Graph View tri thức (Sơ đồ liên kết)</th>
+              <td class="p-4 text-center text-muted dark:text-slate-500">✕</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold bg-brand-50/20 dark:bg-brand-950/10">✓ 3D Tương tác</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold">✓ Toàn nhóm</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Đính kèm tệp đa phương tiện</th>
+              <td class="p-4 text-center">5 MB / tệp</td>
+              <td class="p-4 text-center bg-brand-50/20 dark:bg-brand-950/10">100 MB / tệp</td>
+              <td class="p-4 text-center font-bold">500 MB / tệp</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Bộ nhớ Cloud lưu trữ</th>
+              <td class="p-4 text-center">500 MB</td>
+              <td class="p-4 text-center bg-brand-50/20 dark:bg-brand-950/10">20 GB</td>
+              <td class="p-4 text-center font-bold">100 GB</td>
+            </tr>
+
+            <!-- Nhóm 2: Đồng bộ & Bảo mật -->
+            <tr class="bg-slate-100/60 dark:bg-slate-800/40">
+              <th colspan="4" class="px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-muted dark:text-slate-400">
+                2. Đồng bộ & Bảo mật
+              </th>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Số lượng thiết bị đồng bộ</th>
+              <td class="p-4 text-center">2 thiết bị</td>
+              <td class="p-4 text-center font-bold text-brand-600 dark:text-brand-400 bg-brand-50/20 dark:bg-brand-950/10">Không giới hạn</td>
+              <td class="p-4 text-center font-bold">Không giới hạn</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Mã hóa đầu cuối (E2EE) AES-256</th>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold">✓ Có</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold bg-brand-50/20 dark:bg-brand-950/10">✓ Có</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold">✓ Chuẩn Doanh nghiệp</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Lịch sử phiên bản (Version History)</th>
+              <td class="p-4 text-center text-muted dark:text-slate-500">7 ngày</td>
+              <td class="p-4 text-center bg-brand-50/20 dark:bg-brand-950/10">90 ngày</td>
+              <td class="p-4 text-center font-bold">Vĩnh viễn</td>
+            </tr>
+
+            <!-- Nhóm 3: Cộng tác & Hỗ trợ -->
+            <tr class="bg-slate-100/60 dark:bg-slate-800/40">
+              <th colspan="4" class="px-5 py-2.5 font-bold text-xs uppercase tracking-wider text-muted dark:text-slate-400">
+                3. Cộng tác & Hỗ trợ kỹ thuật
+              </th>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Không gian làm việc nhóm (Workspaces)</th>
+              <td class="p-4 text-center text-muted dark:text-slate-500">✕</td>
+              <td class="p-4 text-center text-muted dark:text-slate-500 bg-brand-50/20 dark:bg-brand-950/10">✕</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold">✓ Không giới hạn</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Phân quyền thành viên & Quản trị</th>
+              <td class="p-4 text-center text-muted dark:text-slate-500">✕</td>
+              <td class="p-4 text-center text-muted dark:text-slate-500 bg-brand-50/20 dark:bg-brand-950/10">✕</td>
+              <td class="p-4 text-center text-brand-600 dark:text-brand-400 font-bold">✓ Đầy đủ vai trò</td>
+            </tr>
+
+            <tr>
+              <th scope="row" class="p-4 font-medium">Hỗ trợ kỹ thuật</th>
+              <td class="p-4 text-center">Cộng đồng</td>
+              <td class="p-4 text-center bg-brand-50/20 dark:bg-brand-950/10">Email 24h</td>
+              <td class="p-4 text-center font-bold text-brand-600 dark:text-brand-400">Ưu tiên 24/7 & Hotline</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         FAQ VỀ THANH TOÁN & GÓI CƯỚC
+         ============================================================ -->
+    <section class="section border-t border-line dark:border-slate-800" aria-labelledby="pricing-faq-title" data-reveal>
+
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="eyebrow">
+          Câu hỏi về thanh toán
+        </p>
+
+        <h2
+          id="pricing-faq-title"
+          class="mt-2 text-3xl font-bold sm:text-4xl text-ink dark:text-white"
+        >
+          Giải đáp thắc mắc về bảng giá
+        </h2>
+      </div>
+
+      <div data-faq class="mt-10 max-w-3xl mx-auto divide-y divide-line dark:divide-slate-800">
+
+        <!-- Câu 1 -->
+        <div class="faq-item py-4">
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          >
+            <span>Tôi có thể nâng cấp hoặc hạ gói bất kỳ lúc nào không?</span>
+            <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
+          </button>
+          <div data-faq-content class="hidden pt-3">
+            <p class="text-sm leading-relaxed text-muted dark:text-slate-300">
+              Có. Bạn có thể tự do thay đổi gói bất cứ khi nào. Số tiền chênh lệch sẽ được hệ thống tự động tính toán theo số ngày sử dụng thực tế (prorated).
+            </p>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="faq-item py-4">
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          >
+            <span>Các hình thức thanh toán nào được MindFlow hỗ trợ?</span>
+            <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
+          </button>
+          <div data-faq-content class="hidden pt-3">
+            <p class="text-sm leading-relaxed text-muted dark:text-slate-300">
+              Chúng tôi hỗ trợ thanh toán qua chuyển khoản ngân hàng (VietQR), Thẻ ATM nội địa, Thẻ tín dụng/ghi nợ quốc tế (Visa, Mastercard), và các ví điện tử phổ biến như MoMo, ZaloPay.
+            </p>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="faq-item py-4">
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          >
+            <span>MindFlow có xuất hóa đơn điện tử VAT cho công ty không?</span>
+            <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
+          </button>
+          <div data-faq-content class="hidden pt-3">
+            <p class="text-sm leading-relaxed text-muted dark:text-slate-300">
+              Có. Chúng tôi cung cấp đầy đủ hóa đơn điện tử GTGT (VAT) hợp lệ cho tất cả các giao dịch thanh toán của doanh nghiệp và tổ chức.
+            </p>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="faq-item py-4">
+          <button
+            type="button"
+            data-faq-trigger
+            aria-expanded="false"
+            class="flex w-full items-center justify-between text-left font-semibold text-base sm:text-lg text-ink dark:text-white hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer"
+          >
+            <span>Có chính sách ưu đãi dành cho học sinh, sinh viên không?</span>
+            <span data-faq-icon class="ml-4 text-xl font-bold text-brand-600 dark:text-brand-400" aria-hidden="true">+</span>
+          </button>
+          <div data-faq-content class="hidden pt-3">
+            <p class="text-sm leading-relaxed text-muted dark:text-slate-300">
+              Có! Học sinh và sinh viên khi đăng ký bằng email giáo dục (.edu.vn hoặc thẻ SV) sẽ được giảm 50% khi nâng cấp lên gói Chuyên nghiệp.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ============================================================
+         CTA BANNER
+         ============================================================ -->
+    <section class="section" aria-labelledby="pricing-cta-title" data-reveal>
+
+      <div class="rounded-card bg-brand-600 px-6 py-12 text-center text-white sm:py-16 dark:bg-brand-700 shadow-xl">
+
+        <h2 id="pricing-cta-title" class="text-3xl font-extrabold sm:text-4xl text-white">
+          Bạn cần tư vấn giải pháp cho tổ chức?
+        </h2>
+
+        <p class="mt-4 text-brand-100 max-w-xl mx-auto text-base sm:text-lg">
+          Đội ngũ chuyên gia của chúng tôi sẵn sàng xây dựng gói dịch vụ tùy biến phù hợp nhất với quy trình của công ty bạn.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a
+            href="./contact.html?plan=team"
+            class="btn bg-white text-brand-700 hover:bg-brand-50 btn-lg shadow-md font-bold"
+          >
+            Liên hệ chuyên viên tư vấn
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-line bg-white dark:border-slate-800 dark:bg-slate-900/60 py-12 transition-colors">
+
+    <div class="mx-auto max-w-6xl px-5 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+
+      <!-- Cột 1 -->
+      <div>
+        <a href="./index.html" class="flex items-center gap-2.5">
+          <span class="grid h-8 w-8 place-items-center rounded-lg bg-brand-600 font-display text-base font-extrabold text-white">
+            M
+          </span>
+          <span class="font-display text-lg font-extrabold text-ink dark:text-white">
+            MindFlow
+          </span>
+        </a>
+
+        <p class="mt-4 text-xs sm:text-sm text-muted dark:text-slate-400 leading-relaxed">
+          Phần mềm ghi chú và quản lý kiến thức dành cho cá nhân &
+          đội nhóm tối ưu hóa hiệu suất làm việc.
+        </p>
+      </div>
+
+
+      <!-- Cột 2 -->
+      <nav aria-labelledby="footer-sp">
+        <h3 id="footer-sp" class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Sản phẩm
+        </h3>
+
+        <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
+          <li>
+            <a href="./index.html#tinh-nang" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Tính năng cốt lõi
+            </a>
+          </li>
+          <li>
+            <a href="./pricing.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Bảng giá dịch vụ
+            </a>
+          </li>
+          <li>
+            <a href="./index.html#cach-hoat-dong" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Cách hoạt động
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+
+      <!-- Cột 3 -->
+      <nav aria-labelledby="footer-ht">
+        <h3 id="footer-ht" class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Hỗ trợ
+        </h3>
+
+        <ul class="mt-3 space-y-2 text-sm text-muted dark:text-slate-400">
+          <li>
+            <a href="./index.html#cau-hoi" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Câu hỏi thường gặp
+            </a>
+          </li>
+          <li>
+            <a href="tel:+842873001234" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              Hotline: 028 7300 1234
+            </a>
+          </li>
+          <li>
+            <a href="mailto:support@mindflow.vn" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+              support@mindflow.vn
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+
+      <!-- Cột 4 -->
+      <div>
+        <h3 class="font-bold text-sm text-ink dark:text-white uppercase tracking-wider">
+          Liên hệ
+        </h3>
+
+        <address class="mt-3 text-sm text-muted dark:text-slate-400 not-italic leading-relaxed">
+          Khu Công nghệ cao, P. Tân Phú<br />
+          TP. Thủ Đức, TP. Hồ Chí Minh<br />
+          <a href="./contact.html" class="inline-block mt-2 font-medium text-brand-600 dark:text-brand-400 hover:underline">
+            Gửi biểu mẫu liên hệ →
+          </a>
+        </address>
+      </div>
+
+    </div>
+
+
+    <div class="mx-auto max-w-6xl px-5 mt-12 pt-6 border-t border-line dark:border-slate-800 text-center text-xs text-muted dark:text-slate-500">
+      <p>
+        © 2026 MindFlow. Bài thực hành môn Thiết kế Web — GVHD: ThS Võ Việt Khoa.
+      </p>
+    </div>
+
+  </footer>
+
+
+  <!-- Nút Cuộn lên đầu trang -->
+  <button
+    id="to-top"
+    type="button"
+    class="hidden fixed bottom-6 right-6 z-30 h-11 w-11 place-items-center rounded-full bg-brand-600 text-white shadow-lg hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-500 transition-all focus-visible:outline-2 focus-visible:outline-brand-600 cursor-pointer"
+    aria-label="Lên đầu trang"
+  >
+    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+    </svg>
+  </button>
+
+
+  <!-- Module JS & Standalone Bundle -->
+  <script src="./dist/app.js" defer></script>
+  <script type="module" src="./src/js/main.js"></script>
+
+</body>
+</html>

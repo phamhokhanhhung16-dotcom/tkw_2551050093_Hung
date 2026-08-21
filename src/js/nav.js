@@ -1,86 +1,104 @@
-const menuToggleBtn = document.getElementById('menu-toggle');
-const navMobile = document.getElementById('nav-mobile');
-
-
 // ============================================================
-// MOBILE MENU
+// NAVIGATION MODULE (Điều hướng & Mobile Menu & Scrollspy & Lên Đầu Trang)
 // ============================================================
 
-if (menuToggleBtn && navMobile) {
-  menuToggleBtn.addEventListener('click', () => {
-    const isExpanded =
-      menuToggleBtn.getAttribute('aria-expanded') === 'true';
+export function initNav() {
+  const menuToggleBtn = document.getElementById("menu-toggle");
+  const navMobile = document.getElementById("nav-mobile");
 
-    menuToggleBtn.setAttribute('aria-expanded', !isExpanded);
-    navMobile.classList.toggle('hidden');
-  });
-}
+  // 1. XỬ LÝ MENU MOBILE RESPONSIVE
+  if (menuToggleBtn && navMobile) {
+    const toggleMobileMenu = () => {
+      const isExpanded = menuToggleBtn.getAttribute("aria-expanded") === "true";
+      const nextState = !isExpanded;
 
+      menuToggleBtn.setAttribute("aria-expanded", String(nextState));
+      menuToggleBtn.setAttribute("aria-label", nextState ? "Đóng menu" : "Mở menu");
+      navMobile.classList.toggle("hidden", !nextState);
+    };
 
-// ============================================================
-// DARK / LIGHT MODE
-// ============================================================
+    menuToggleBtn.addEventListener("click", toggleMobileMenu);
 
-const themeToggleBtn = document.getElementById('theme-toggle');
-const darkIcon = document.getElementById('theme-toggle-dark-icon');
-const lightIcon = document.getElementById('theme-toggle-light-icon');
+    const mobileLinks = navMobile.querySelectorAll("a");
+    mobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        menuToggleBtn.setAttribute("aria-expanded", "false");
+        menuToggleBtn.setAttribute("aria-label", "Mở menu");
+        navMobile.classList.add("hidden");
+      });
+    });
 
-if (themeToggleBtn && darkIcon && lightIcon) {
-
-  function updateThemeIcon() {
-    const isDark = document.documentElement.classList.contains('dark');
-
-    if (isDark) {
-      darkIcon.classList.remove('hidden');
-      lightIcon.classList.add('hidden');
-    } else {
-      darkIcon.classList.add('hidden');
-      lightIcon.classList.remove('hidden');
-    }
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) {
+        menuToggleBtn.setAttribute("aria-expanded", "false");
+        menuToggleBtn.setAttribute("aria-label", "Mở menu");
+        navMobile.classList.add("hidden");
+      }
+    });
   }
 
-  // Hiển thị icon đúng ngay khi load trang
-  updateThemeIcon();
+  // 2. XỬ LÝ NÚT LÊN ĐẦU TRANG (TO TOP BUTTON)
+  const toTopBtn = document.getElementById("to-top");
+  if (toTopBtn) {
+    const handleScroll = () => {
+      if (window.scrollY > 300) {
+        toTopBtn.classList.remove("hidden");
+        toTopBtn.classList.add("grid");
+      } else {
+        toTopBtn.classList.add("hidden");
+        toTopBtn.classList.remove("grid");
+      }
+    };
 
-  themeToggleBtn.addEventListener('click', () => {
-    const isDark =
-      document.documentElement.classList.contains('dark');
+    window.addEventListener("scroll", handleScroll, { passive: true });
 
-    if (isDark) {
-      document.documentElement.classList.remove('dark');
-      localStorage.theme = 'light';
-    } else {
-      document.documentElement.classList.add('dark');
-      localStorage.theme = 'dark';
-    }
+    toTopBtn.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  }
 
-    updateThemeIcon();
-  });
-}
+  // 3. XỬ LÝ SCROLLSPY (Tự động highlight menu theo vị trí cuộn trên trang chủ)
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll("header nav a[href*='#']");
 
+  if (sections.length > 0 && navLinks.length > 0) {
+    const handleScrollspy = () => {
+      const scrollY = window.scrollY;
 
-// ============================================================
-// TO TOP
-// ============================================================
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute("id");
 
-const toTopBtn = document.getElementById('to-top');
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href.endsWith(`#${sectionId}`)) {
+              link.classList.add("text-brand-600", "dark:text-brand-400", "font-bold");
+            } else {
+              link.classList.remove("text-brand-600", "dark:text-brand-400", "font-bold");
+            }
+          });
+        }
+      });
+    };
 
-if (toTopBtn) {
+    window.addEventListener("scroll", handleScrollspy, { passive: true });
+  }
 
-  // Hiện / ẩn nút khi cuộn
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 300) {
-      toTopBtn.classList.remove('hidden');
-    } else {
-      toTopBtn.classList.add('hidden');
-    }
-  });
-
-  // Bấm nút -> lên đầu trang
-  toTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
+  // 4. XỬ LÝ CUỘN MƯỢT CHO ANCHOR LINKS NỘI BỘ
+  const internalAnchors = document.querySelectorAll('a[href^="#"]:not([href="#"])');
+  internalAnchors.forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href").slice(1);
+      const targetElem = document.getElementById(targetId);
+      if (targetElem) {
+        e.preventDefault();
+        targetElem.scrollIntoView({ behavior: "smooth" });
+      }
     });
   });
 }
