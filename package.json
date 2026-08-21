@@ -1,10 +1,11 @@
 {
   "name": "tkw_2551050093_hung",
   "version": "1.0.0",
-  "description": "",
+  "description": "MindFlow - Web Design Practical Assignment Lab 3",
   "main": "index.js",
   "scripts": {
     "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
