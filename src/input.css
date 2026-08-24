@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKEN
+   DESIGN TOKEN 
    ============================================================ */
 @theme {
   --color-brand-50:  #effaff;
@@ -19,13 +19,25 @@
   --color-muted:   #475569;
   --color-line:    #e2e8f0;
   --color-surface: #f8fafc;
+  --color-card-bg: #ffffff;
 
   --font-display: "Be Vietnam Pro", system-ui, sans-serif;
   --font-body:    "Inter", system-ui, sans-serif;
 
   --radius-card: 1rem;
   --radius-pill: 999px;
+}
 
+/* ============================================================
+   DARK MODE TOKEN 
+   ============================================================ */
+.dark {
+  --color-ink:     #f8fafc;
+  --color-muted:   #94a3b8;
+  --color-line:    #334155;
+  --color-surface: #0f172a;
+  --color-card-bg: #1e293b;
+}
 
 /* ============================================================
    LỚP NỀN
@@ -37,7 +49,7 @@
   }
 
   body {
-    @apply bg-surface text-ink font-body antialiased;
+    @apply bg-surface text-ink font-body antialiased transition-colors duration-200;
   }
 
   h1, h2, h3 {
@@ -49,12 +61,10 @@
   }
 }
 
-
 /* ============================================================
    COMPONENT
    ============================================================ */
 @layer components {
-
   .section {
     @apply mx-auto w-full max-w-6xl px-5 py-20 lg:py-24;
   }
@@ -68,12 +78,21 @@
            text-sm font-semibold transition-colors duration-150
            disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .btn-primary { @apply bg-brand-600 text-white hover:opacity-90; }
-  .btn-ghost   { @apply border border-line text-ink hover:bg-white; }
-  .btn-lg      { @apply px-7 py-3.5 text-base; }
+  
+  .btn-primary { 
+    @apply bg-brand-600 text-white hover:opacity-90; 
+  }
+  
+  .btn-ghost { 
+    @apply border border-line text-ink hover:bg-card-bg; 
+  }
+  
+  .btn-lg { 
+    @apply px-7 py-3.5 text-base; 
+  }
 
   .card {
-    @apply rounded-card border border-line bg-white p-6;
+    @apply rounded-card border border-line bg-card-bg p-6 transition-colors duration-200;
   }
 
   .badge {
