@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Tri Thức & Ghi Chú — MindFlow</title>
+  <script>
+    if (localStorage.getItem("theme") === "dark" || (!("theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  </script>
+  <link rel="stylesheet" href="./dist/output.css" />
+</head>
+<body class="bg-surface text-ink font-body min-h-screen flex flex-col">
+  <div id="nav-sentinel"></div>
+
+  <!-- Header -->
+  <header id="site-header" class="sticky top-0 z-40 bg-card-bg/80 backdrop-blur-md border-b border-line transition-all duration-200">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <a href="index.html" class="flex items-center gap-2 font-display text-xl font-bold text-brand-600">
+        <span>MindFlow</span>
+      </a>
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="text-sm font-medium text-muted hover:text-ink transition-colors">Trang chủ</a>
+        <a href="records.html" class="text-sm font-semibold text-brand-600">Kho tri thức</a>
+        <a href="contact.html" class="text-sm font-medium text-muted hover:text-ink transition-colors">Liên hệ</a>
+        <button id="theme-toggle" type="button" class="rounded-lg p-2 text-muted hover:bg-surface focus:outline-none" aria-label="Đổi giao diện">
+          <svg id="theme-toggle-dark-icon" class="hidden h-5 w-5 fill-current" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+          <svg id="theme-toggle-light-icon" class="hidden h-5 w-5 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-5 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <h1 class="text-2xl lg:text-3xl font-bold">Kho lưu trữ & Quản lý tri thức</h1>
+        <p class="text-muted text-sm mt-1">Quản lý các tài liệu, ghi chú dự án và liên kết tri thức tập trung trong MindFlow.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="btn-restore" type="button" class="btn btn-ghost text-xs">
+          Khôi phục dữ liệu mẫu
+        </button>
+        <button id="btn-open-modal" type="button" class="btn btn-primary text-xs">
+          + Tạo ghi chú mới
+        </button>
+      </div>
+    </div>
+
+    <!-- Filter & Sorter Controls -->
+    <div class="card mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div>
+        <label for="search-input" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Tìm kiếm tài liệu</label>
+        <input type="search" id="search-input" placeholder="Nhập tiêu đề tài liệu..." class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+      </div>
+
+      <div>
+        <label for="filter-category" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Phân loại</label>
+        <select id="filter-category" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none">
+          <option value="all">Tất cả danh mục</option>
+          <option value="Kỹ thuật">Kỹ thuật</option>
+          <option value="Thiết kế">Thiết kế</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Quản lý">Quản lý</option>
+          <option value="Tài liệu">Tài liệu</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="filter-status" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Trạng thái</label>
+        <select id="filter-status" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="da-chot">Đã duyệt</option>
+          <option value="tam-ung">Bản nháp</option>
+          <option value="cho-xu-ly">Chờ xem xét</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="sort-select" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-1.5">Sắp xếp theo</label>
+        <select id="sort-select" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none">
+          <option value="date-desc">Mới nhất trước</option>
+          <option value="date-asc">Cũ nhất trước</option>
+          <option value="amount-desc">Ngân sách cao nhất</option>
+          <option value="amount-asc">Ngân sách thấp nhất</option>
+          <option value="weight-desc">Số từ nhiều nhất</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Data Table Container -->
+    <div class="card overflow-hidden !p-0">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-surface/50 border-b border-line text-xs font-semibold uppercase tracking-wider text-muted">
+            <tr>
+              <th scope="col" class="px-5 py-3.5">Mã mục</th>
+              <th scope="col" class="px-5 py-3.5">Tiêu đề tài liệu</th>
+              <th scope="col" class="px-5 py-3.5">Phân loại</th>
+              <th scope="col" class="px-5 py-3.5">Dung lượng (từ)</th>
+              <th scope="col" class="px-5 py-3.5">Ngân sách (VNĐ)</th>
+              <th scope="col" class="px-5 py-3.5">Ngày tạo</th>
+              <th scope="col" class="px-5 py-3.5">Trạng thái</th>
+              <th scope="col" class="px-5 py-3.5 text-right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody" class="divide-y divide-line"></tbody>
+        </table>
+      </div>
+
+      <!-- State 1: Skeleton Loading -->
+      <div id="state-loading" class="p-8 space-y-4">
+        <div class="h-8 bg-line/50 rounded animate-pulse w-full"></div>
+        <div class="h-8 bg-line/50 rounded animate-pulse w-full"></div>
+        <div class="h-8 bg-line/50 rounded animate-pulse w-full"></div>
+      </div>
+
+      <!-- State 2: Empty -->
+      <div id="state-empty" class="hidden p-12 text-center">
+        <p class="text-base font-semibold text-ink">Không tìm thấy tài liệu phù hợp</p>
+        <p class="text-xs text-muted mt-1">Vui lòng thử tìm kiếm với từ khóa hoặc bộ lọc khác.</p>
+      </div>
+
+      <!-- State 3: Error -->
+      <div id="state-error" class="hidden p-8 text-center bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400">
+        <p class="font-semibold" id="error-message">Không thể tải dữ liệu từ máy chủ.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Thêm Ghi Chú Mới -->
+  <div id="modal-add" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card w-full max-w-lg shadow-2xl">
+      <div class="flex items-center justify-between pb-4 mb-4 border-b border-line">
+        <h2 class="text-lg font-bold">Thêm tài liệu tri thức mới</h2>
+        <button id="btn-close-modal" class="text-muted hover:text-ink text-xl font-bold">&times;</button>
+      </div>
+      <form id="form-add-record" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium mb-1">Tiêu đề tài liệu *</label>
+          <input type="text" id="add-trader" required placeholder="Ví dụ: Tài liệu hướng dẫn sử dụng API" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium mb-1">Phân loại</label>
+            <select id="add-category" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none">
+              <option value="Kỹ thuật">Kỹ thuật</option>
+              <option value="Thiết kế">Thiết kế</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Quản lý">Quản lý</option>
+              <option value="Tài liệu">Tài liệu</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Trạng thái</label>
+            <select id="add-status" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none">
+              <option value="da-chot">Đã duyệt</option>
+              <option value="tam-ung">Bản nháp</option>
+              <option value="cho-xu-ly">Chờ xem xét</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium mb-1">Dung lượng (từ) *</label>
+            <input type="number" id="add-weight" min="1" required placeholder="1000" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1">Chi phí / Ngân sách (VNĐ) *</label>
+            <input type="number" id="add-amount" min="0" required placeholder="5000000" class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1">Ngày tạo *</label>
+          <input type="date" id="add-date" required class="w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm focus:outline-none" />
+        </div>
+        <div class="flex justify-end gap-3 pt-4 border-t border-line">
+          <button type="button" id="btn-cancel-modal" class="btn btn-ghost text-xs">Hủy</button>
+          <button type="submit" class="btn btn-primary text-xs">Lưu tài liệu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Row Template -->
+  <!-- Template dựng dòng an toàn, hỗ trợ Accessibility và chống XSS -->
+  <template id="row-template">
+    <tr class="hover:bg-surface/50 transition-colors">
+      <td data-cell="id" class="px-5 py-3.5 font-mono text-xs text-muted"></td>
+      <td data-cell="trader" class="px-5 py-3.5 font-medium text-ink"></td>
+      <td data-cell="category" class="px-5 py-3.5 text-muted"></td>
+      <td data-cell="weight" class="px-5 py-3.5 text-right font-mono" data-num></td>
+      <td data-cell="amount" class="px-5 py-3.5 text-right font-mono font-semibold text-brand-600" data-num></td>
+      <td data-cell="date" class="px-5 py-3.5 text-muted whitespace-nowrap"></td>
+      <td class="px-5 py-3.5">
+        <span data-cell="status" data-status class="badge"></span>
+      </td>
+      <td class="px-5 py-3.5 text-right">
+        <button type="button" data-action="delete" class="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-red-500 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
+          </svg>
+        </button>
+      </td>
+    </tr>
+  </template>
+
+  <script type="module" src="./src/js/records.js"></script>
+</body>
+</html>
